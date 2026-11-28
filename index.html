@@ -386,7 +386,7 @@ document.addEventListener("change",e=>{
  if(e.target.id==="mt"){m.time=e.target.value;saveM(m)}
  if(e.target.id==="mv"){m.venue=e.target.value.trim();saveM(m)}
 });
-const SB_URL="PEGA_AQUI_TU_SUPABASE_URL",SB_KEY="PEGA_AQUI_TU_ANON_KEY";
+const SB_URL="https://cismqtcwbudylxbitwgi.supabase.co",SB_KEY="sb_publishable_Jt95Ha-x7Wp7o_gUxnDGkQ_p_BBXSj-";
 const H={apikey:SB_KEY,"Content-Type":"application/json"};if(SB_KEY.startsWith("eyJ"))H.Authorization="Bearer "+SB_KEY;
 const R=(p,o={})=>fetch(SB_URL+"/rest/v1/"+p,{...o,headers:{...H,...(o.headers||{})}}).then(r=>{if(!r.ok)throw new Error(r.status);return r});
 let hash="",tm;
