@@ -226,6 +226,13 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 .pft:active{transform:scale(.95)}
 .pfs{width:34px;height:34px;font-size:18px;padding:0;flex:none}
 .stg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.nbox{margin-top:10px}
+.nhead{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.nrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.nrow:last-child{border-bottom:none}
+.nctl{display:flex;align-items:center;gap:6px;flex:none}
+.nin{width:64px;padding:5px 6px;text-align:center;font-weight:700;font-size:14px}
+.nfoot{display:flex;gap:8px;margin-top:12px}
 .stb{background:var(--bg);border-radius:12px;padding:10px 4px;text-align:center}
 .stb b{display:block;font-size:22px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1}
 .stb span{font-size:11px;color:var(--mut)}
@@ -303,7 +310,26 @@ const capLine=()=>{const c=caps();return c.length?`<div class="mut" style="margi
 const nwOf=(f,i)=>{let d=100;f.forEach((q,j)=>{if(j!==i&&Math.abs(q[1]-f[i][1])<9)d=Math.min(d,Math.abs(q[0]-f[i][0]))});return d>=100?"90cqw":(d-3)+"cqw"};
 const drafts={},DF=["pnm","pnu","pps","gnm","gnu","gps","md","mtm","mr","mvn"];
 const saveD=e=>{const t=e.target;if(t&&DF.includes(t.id))drafts[t.id]=t.value};
-document.addEventListener("input",saveD);document.addEventListener("change",saveD);
+const clampNote=v=>{const n=parseFloat(String(v).replace(",","."));if(Number.isNaN(n))return undefined;return Math.min(10,Math.max(0,Math.round(n*2)/2))};
+document.addEventListener("input",e=>{saveD(e);const t=e.target;if(t&&t.dataset&&t.dataset.ninput){noteDraft[t.dataset.m+"_"+t.dataset.v]=t.value}});
+document.addEventListener("change",e=>{saveD(e);const t=e.target;if(t&&t.dataset&&t.dataset.ninput){const cl=clampNote(t.value);noteDraft[t.dataset.m+"_"+t.dataset.v]=cl===undefined?"":String(cl);t.value=noteDraft[t.dataset.m+"_"+t.dataset.v]}});
+async function saveNotesForMatch(mm){
+ if(!mm)return;
+ const ro=roster(mm);
+ if(mm.hist){
+  if(!guardAdmin())return;
+  const r={...(mm.ratings||{})};
+  ro.forEach(id=>{const k=mm.id+"_"+id;if(noteDraft[k]!==undefined){const cl=clampNote(noteDraft[k]);if(cl===undefined)delete r[id];else r[id]=cl;delete noteDraft[k]}});
+  mm.ratings=r;await saveM(mm);
+ }else{
+  if(!P(uid)){alert("Primero crea tu perfil en Club");return}
+  if(!mm.played){alert("Las notas se abren cuando el partido esté marcado como jugado");return}
+  if(!voters(mm).includes(uid)){alert("Solo califican los integrantes del club que participaron en el partido");return}
+  const rid=mm.id+"_"+uid,c0=rates.find(x=>x.id===rid),r={...((c0&&c0.r)||{})};
+  ro.forEach(id=>{if(id===uid)return;const k=mm.id+"_"+id;if(noteDraft[k]!==undefined){const cl=clampNote(noteDraft[k]);if(cl===undefined)delete r[id];else r[id]=cl;delete noteDraft[k]}});
+  await save("rates",rid,{matchId:mm.id,voterId:uid,r});
+ }
+}
 const restore=()=>{DF.forEach(id=>{if(drafts[id]!==undefined){const el=document.getElementById(id);if(el&&el.value!==drafts[id])el.value=drafts[id]}})};
 const clrD=ids=>ids.forEach(id=>{delete drafts[id]});
 const GB='<svg viewBox="0 0 24 32" width="17" height="23" shape-rendering="crispEdges" style="display:block"><rect x="2" y="1" width="20" height="30" rx="2" fill="#c8ccd0" stroke="#5a5f66" stroke-width="1"/><rect x="4" y="3" width="16" height="12" fill="#6b7078"/><rect x="6" y="5" width="12" height="8" fill="#9bbc0f"/><rect x="4" y="22.5" width="7" height="2" fill="#2b2f36"/><rect x="6.5" y="20" width="2" height="7" fill="#2b2f36"/><circle cx="17" cy="21.5" r="1.9" fill="#a3194b"/><circle cx="14" cy="24.5" r="1.9" fill="#a3194b"/><rect x="8" y="28" width="3" height="1" fill="#5a5f66"/><rect x="12" y="28" width="3" height="1" fill="#5a5f66"/></svg>';
@@ -376,7 +402,7 @@ const doLogout=async()=>{const tk=sess&&sess.access_token;try{if(tk)await authCa
 const logoutSheet=()=>{const el=openSh(`<b>¿Cerrar sesión?</b><p class="mut">Tu perfil y tus datos siguen guardados en el club. Para volver a entrar usa tu correo${sess&&sess.user.email?" (<b>"+esc(sess.user.email)+"</b>)":""} y tu contraseña.</p><div class="row" style="margin-top:12px;gap:8px"><button class="g" data-lg="no" style="text-align:center">Cancelar</button><button class="p g" data-lg="ok" style="text-align:center">Cerrar sesión</button></div>`);
 el.onclick=e=>{const b=e.target.closest("[data-lg]");if(b&&b.dataset.lg==="ok"){closeSh();doLogout();return}if(b||e.target===el)closeSh()}};
 const avSheet=()=>{const me=P(uid)||{};const el=openSh(`<div class="row" style="gap:12px;margin-bottom:12px">${av(me,52)}<div class="g" style="min-width:0"><b>${esc(me.name||"Mi cuenta")}</b>${typeof sess!=="undefined"&&sess&&sess.user&&sess.user.email?`<div class="mut" style="overflow:hidden;text-overflow:ellipsis">${esc(sess.user.email)}</div>`:""}</div></div><button class="g" data-av="perfil" style="text-align:center;margin-bottom:8px">Mi perfil</button><button class="d g" data-av="salir" style="text-align:center">Cerrar sesión</button>`);el.onclick=e=>{const b=e.target.closest("[data-av]");if(b){closeSh();if(b.dataset.av==="perfil"){tab="squad";cur=null;swapSel=null;for(const k in posOpen)delete posOpen[k];posOpen.ME=true;render();scrollTo(0,0)}else logoutSheet();return}if(e.target===el)closeSh()}};
-let stOpen=false,stAnim=false;
+let stOpen=false,stAnim=false,notesOpen={},noteDraft={};
 const myStats=id=>{const ms=sortedM().filter(m=>m.played&&roster(m).includes(id));let g=0,a=0,mv=0,w=0,d=0,l=0;const pts=[];ms.forEach(m=>{g+=(m.goals||{})[id]||0;a+=(m.assists||{})[id]||0;if(mvps(m).includes(id))mv++;if(m.gf>m.ga)w++;else if(m.gf===m.ga)d++;else l++;const r=rAvg(m,id);if(r.n)pts.push({m,v:r.a})});return{pj:ms.length,g,a,mv,w,d,l,pts}};
 const chartSvg=(pts,an)=>{const W=300,H=150,L=26,R=12,T=18,B=26,pw=W-L-R,ph=H-T-B,n=pts.length,X=i=>n===1?L+pw/2:L+pw*i/(n-1),Y=v=>T+(10-v)/10*ph,avg=pts.reduce((a,p)=>a+p.v,0)/n;
 const grid=[0,5,10].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="var(--mut)">${v}</text>`).join("");
@@ -461,11 +487,10 @@ function vMatch(m){
  <div class="card hero" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="lb" style="color:#ffffffb3">${lbl(m)}</div><div class="big">vs ${esc(m.rival)}</div><div style="margin-top:10px">${fd(m.date)}${m.time?" · "+esc(m.time)+" hrs":""}${m.played?` · ${m.gf||0} - ${m.ga||0}`:""}</div>${m.venue?`<div style="margin-top:14px;color:#fff">📍 ${esc(m.venue)}</div>`:""}</div><div style="text-align:center;color:#fff">${shirt(m.kit,88)}<div class="lb" style="color:#fff;font-size:12px;margin-top:2px">${KITS[m.kit||"negra"].n}</div></div></div>${attCard(m)}${isAdmin()?`<h2>Camiseta</h2><div class="card">${kitPick(m.kit||"negra","ek")}</div>`:""}
  ${isAdmin()?`<div class="card"><div class="row">${hourSel("mt",m.time||"","width:120px")}<input id="mv" placeholder="Cancha / ubicación" value="${esc(m.venue||"")}"></div><div class="row" style="margin-top:8px"><span class="g">Resultado (nosotros - rival)</span><input type="number" min="0" id="gf" value="${m.gf||0}" style="width:64px"><input type="number" min="0" id="ga" value="${m.ga||0}" style="width:64px"></div>
  <div class="row" style="margin-top:8px"><button class="g" data-a="toTeam">Alineación</button><button class="${m.played?"p":""}" data-a="played">${m.played?"✓ Jugado":"Marcar jugado"}</button></div><div class="row" style="margin-top:8px"><button class="g ${m.hist?"p":""}" data-a="hist">${m.hist?"✓ Partido anterior a la app (notas del admin)":"Marcar como partido anterior a la app"}</button></div></div>`:`<div class="card"><button class="g" style="width:100%" data-a="toTeam">Ver alineación</button></div>`}
- ${m.played?`<h2>Notas del partido</h2>
- <div class="card">
-  <p class="mut" style="margin:0 0 10px">${m.hist?"Partido anterior a la app: las notas las ingresa el admin.":`Calificaciones: votaron ${voters(m).filter(id=>voted(m,id)).length} de ${voters(m).length} integrantes${rated(m)?" · completas":" · los promedios se muestran cuando todos voten"}`}</p>
-  ${ro.length?ro.map(id=>{const p=P(id);return `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row" style="gap:8px;min-width:0">${av(p,30)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(pn(id))}</b>${p&&p.guest?' <span class="tag" style="background:#667068">INV</span>':""}</span></div>${m.hist?(isAdmin()?hrt(id):`<b>${hv(id)}</b>`):id===uid?'<span class="mut" style="font-size:12px">Tú</span>':cnt2("ratings",id,.5)}</div>`}).join(""):`<p class="mut" style="margin:0">No hay jugadores en este partido.</p>`}
- </div>`:""}
+ ${m.played?(()=>{const nKey="nt_"+m.id,isOpen=notesOpen[m.id]!==false,canRate=!m.hist&&P(uid)&&voters(m).includes(uid),editMode=m.hist?isAdmin():canRate,myRate=(rates.find(r=>r.id===m.id+"_"+uid)||{}).r||{},getVal=id=>{const dk=m.id+"_"+id;if(noteDraft[dk]!==undefined)return noteDraft[dk];return m.hist?(m.ratings||{})[id]:myRate[id]};
+ const nRow=id=>{const p=P(id),val=getVal(id);
+ return `<div class="nrow"><div class="row" style="gap:8px;min-width:0">${av(p,30)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(pn(id))}</b>${p&&p.guest?' <span class="tag" style="background:#667068">INV</span>':""}</span></div>${!m.hist&&id===uid?'<span class="mut" style="font-size:12px">Tú</span>':editMode?`<div class="nctl"><button class="sm" data-a="nstp" data-m="${m.id}" data-v="${id}" data-d="-0.5">−</button><input class="nin" data-ninput="1" data-m="${m.id}" data-v="${id}" type="number" min="0" max="10" step="0.5" inputmode="decimal" placeholder="0-10" value="${val===undefined?"":esc(val)}"><button class="sm" data-a="nstp" data-m="${m.id}" data-v="${id}" data-d="0.5">+</button></div>`:`<b>${val===undefined?"—":esc(val)}</b>`}</div>`};
+ return `<h2>Notas del partido</h2><div class="card"><div class="nhead" data-a="ntog" data-v="${m.id}"><div><b>Calificaciones</b><div class="mut" style="font-size:12px">${m.hist?"Partido anterior a la app: las notas las ingresa el admin.":`Votaron ${voters(m).filter(id=>voted(m,id)).length} de ${voters(m).length} integrantes${rated(m)?" · completas":" · los promedios se muestran cuando todos voten"}`}</div></div><span class="mut">${isOpen?"▲":"▼"}</span></div>${isOpen?acc(nKey,`<div class="nbox">${ro.length?ro.map(nRow).join(""):`<p class="mut" style="margin:0">No hay jugadores en este partido.</p>`}${editMode?`<div class="nfoot"><button class="p g" data-a="nsave" data-v="${m.id}" style="text-align:center">Guardar notas</button><button class="g" data-a="nsavefold" data-v="${m.id}" style="text-align:center">Guardar y recoger</button></div>`:""}</div>`):""}</div>`;})():""}
  <h2>Estadísticas del partido</h2>
  <p class="mut">${m.hist?"Partido anterior a la app: las notas las ingresa el admin.":m.played?`Promedios ${rated(m)?"completos":"se muestran cuando todos voten"} · ${voters(m).filter(id=>voted(m,id)).length}/${voters(m).length} votos`:"El admin debe marcar el partido como jugado para abrir las notas."}</p>
  ${ro.length?ro.map(id=>{const p=P(id),gk=(p&&p.pos==="Portero")||sl[0]===id,L=(t,k,d)=>`<div><div class="mut">${t}</div>${cnt2(k,id,d)}</div>`;
@@ -551,6 +576,10 @@ document.addEventListener("click",async e=>{
  else if(a==="slot"&&m){if(!guardCap())return;tapSlot(m,"s",+v)}
  else if(a==="att"&&m){if(!P(uid)){alert("Primero crea tu perfil en Club");tab="squad";render();return}const k=m.id+"_"+uid,c2=att.find(x=>x.id===k),removing=c2&&c2.status===v;if(removing)await rm("att",k);else{await save("att",k,{matchId:m.id,playerId:uid,status:v});if(v==="no"){let ch=false;const sl=(m.slots||[]).map(id=>id===uid?(ch=true,""):id),bn=(m.bench||[]).map(id=>id===uid?(ch=true,""):id);if(ch){m.slots=sl;m.bench=bn;if(swapSel&&swapSel.m===m.id)swapSel=null;await saveM(m)}}else if(v==="yes"){const inLine=(m.slots||[]).includes(uid)||(m.bench||[]).includes(uid);if(!inLine){const bn=[...(m.bench||[])];while(bn.length<5)bn.push("");const emptyIdx=bn.findIndex(id=>!id);if(emptyIdx!==-1&&emptyIdx<5){bn[emptyIdx]=uid;m.bench=bn;await saveM(m)}}}}if(tab==="home"&&!cur){const hk="h"+m.id;accShown.delete(hk);openH="";const el=document.querySelector('.acc[data-k="'+hk+'"]');if(el&&el.classList.contains("open")){el.classList.remove("open");await new Promise(r=>setTimeout(r,280))}render()}}
  else if(a==="vote"&&m){const k=m.id+"_"+uid,mine=votes.find(x=>x.id===k);if(mine&&mine.playerId===v)await rm("votes",k);else await save("votes",k,{matchId:m.id,voterId:uid,playerId:v})}
+ else if(a==="ntog"){const mid=v,nk="nt_"+mid,curOpen=notesOpen[mid]!==false;if(curOpen)closeAcc(nk,()=>{notesOpen[mid]=false;render()});else{notesOpen[mid]=true;render()}}
+ else if(a==="nstp"){const mid=t.dataset.m||(m&&m.id),pid=v,mm=matches.find(x=>x.id===mid)||m;if(!mm)return;const dk=mm.id+"_"+pid,c0=mm.hist?(mm.ratings||{}):((rates.find(r=>r.id===mm.id+"_"+uid)||{}).r||{}),raw=noteDraft[dk]!==undefined?noteDraft[dk]:c0[pid],base=raw===""||raw===undefined?6:clampNote(raw),nxt=Math.min(10,Math.max(0,Math.round(((base===undefined?6:base)+parseFloat(t.dataset.d))*2)/2));noteDraft[dk]=String(nxt);render()}
+ else if(a==="nsave"){const mid=v,mm=matches.find(x=>x.id===mid)||m;await saveNotesForMatch(mm);render()}
+ else if(a==="nsavefold"){const mid=v,mm=matches.find(x=>x.id===mid)||m;await saveNotesForMatch(mm);const nk="nt_"+mid;closeAcc(nk,()=>{notesOpen[mid]=false;render()})}
 });
 document.addEventListener("change",e=>{if(e.target.id!=="pph")return;const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);newPhoto=c.toDataURL("image/jpeg",.7);$("#pv").innerHTML=av({photo:newPhoto},92)};im.src=URL.createObjectURL(f)});
 let drag=null,moved=false;
@@ -607,7 +636,7 @@ ${rs?`<p style="text-align:center;margin:12px 0 0"><button class="sm" data-a="au
 const authSync=()=>{const el=$("#auth");if(!el)return;const need=!sess||au.mode==="np",on=el.classList.contains("on");
  if(need){const hd=$("#hd");if(hd&&hd.offsetHeight&&el.style.setProperty)el.style.setProperty("--hdh",hd.offsetHeight+"px");if(!on||au.dirty){el.innerHTML=authHTML();el.classList.add("on");au.dirty=false}}
  else if(on){el.classList.remove("on");el.innerHTML=""}};
-function resetData(){players=[];matches=[];votes=[];att=[];rates=[];ready=false;plLoaded=false;hash="";obSkip=false;ob={step:0,name:"",pos:"",num:"",photo:null};swapSel=null;for(const k in posOpen)delete posOpen[k];openH="";tab="home";cur=null}
+function resetData(){players=[];matches=[];votes=[];att=[];rates=[];ready=false;plLoaded=false;hash="";obSkip=false;ob={step:0,name:"",pos:"",num:"",photo:null};swapSel=null;for(const k in posOpen)delete posOpen[k];noteDraft={};notesOpen={};openH="";tab="home";cur=null}
 function startApp(){clearTimeout(tm);tm=setTimeout(()=>{if(!ready&&sess)$("#app").innerHTML='<div class="card"><b>No se pudo conectar con la base de datos.</b><p class="mut">Revisa SB_URL y SB_KEY en index.html y que hayas ejecutado el SQL de supabase.sql en Supabase.</p></div>'},8000);pull();if(!pollId)pollId=setInterval(pull,4000)}
 async function afterLogin(){au.pass="";au.pass2="";uid=sess.user.id;resetData();startApp()}
 async function authGo(){
