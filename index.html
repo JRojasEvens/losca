@@ -176,6 +176,13 @@ h2{text-align:center}
 .rv-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rv-item:last-child{border-bottom:none}
 .rv-pills{display:flex;gap:5px;font-size:12px;font-weight:700}
+.rival-link{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:700;color:var(--tx);text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.rival-link:active{opacity:.7}
+.g-ours{color:#3b82f6;font-weight:800}
+.g-rival{color:#ef4444;font-weight:800}
+.score-hist{font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.pending-list{margin-top:8px;font-size:12px;color:#ffffffcc}
+.pending-chip{display:inline-block;margin:4px 4px 0 0;padding:2px 8px;border-radius:999px;background:rgba(239,68,68,.24);color:#fecaca;border:1px solid rgba(248,113,113,.4);font-size:11px;font-weight:600}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes sheetUp{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -337,6 +344,7 @@ async function saveNotesForMatch(mm){
   if(!P(uid)){alert("Primero crea tu perfil en Club");return}
   if(!mm.played){alert("Las notas se abren cuando el partido esté marcado como jugado");return}
   if(!voters(mm).includes(uid)){alert("Solo califican los integrantes del club que participaron en el partido");return}
+  if(voted(mm,uid)){alert("Tu voto ya fue guardado y no se puede modificar.");return}
   const rid=mm.id+"_"+uid,c0=rates.find(x=>x.id===rid),r={...((c0&&c0.r)||{})};
   ro.forEach(id=>{if(id===uid)return;const k=mm.id+"_"+id;if(noteDraft[k]!==undefined){const cl=clampNote(noteDraft[k]);if(cl===undefined)delete r[id];else r[id]=cl;delete noteDraft[k]}});
   await save("rates",rid,{matchId:mm.id,voterId:uid,r});
@@ -445,7 +453,7 @@ function attCard(m){const l=att.filter(x=>x.matchId===m.id&&P(x.playerId)),me=(l
 return `<h2>Asistencia</h2><div class="card"><div class="row">${[["yes",'<span class="ec">✅</span> Voy'],["no",'<span class="ec">❌</span> No voy']].map(([k,t])=>`<button class="g att a-${k} ${me===k?"sel":me?"dim":""}" data-a="att" data-v="${k}">${t}</button>`).join("")}</div>${isAdmin()?`<div style="margin-top:8px;text-align:right"><button class="p sm" data-a="guest" style="white-space:normal;line-height:1.2;text-align:center;font-size:13px">+ Invitado / quitar</button></div>`:""}</div>`}
 const vcount=m=>{const c={};votes.filter(v=>v.matchId===m.id).forEach(v=>c[v.playerId]=(c[v.playerId]||0)+1);return c};
 const mvps=m=>{if(!m.played)return[];if(m.hist&&m.mvp)return[m.mvp];if(!rated(m))return[];const rs=roster(m).map(id=>({id,a:rAvg(m,id).a,n:rAvg(m,id).n})).filter(x=>x.n>0);if(!rs.length)return[];const mx=Math.max(...rs.map(x=>x.a));return rs.filter(x=>Math.abs(x.a-mx)<0.001).map(x=>x.id)};
-const resBadge=m=>{if(!m||!m.played)return"";const gf=+m.gf||0,ga=+m.ga||0;const[cls,pts]=gf>ga?["pts-w","+3"]:gf===ga?["pts-d","+1"]:["pts-l","0"];return `<div class="res-row"><span>Resultado: ${gf} - ${ga}</span><span class="pts-badge ${cls}">${pts}</span></div>`};
+const resBadge=m=>{if(!m||!m.played)return"";const gf=+m.gf||0,ga=+m.ga||0;const[cls,pts]=gf>ga?["pts-w","+3"]:gf===ga?["pts-d","+1"]:["pts-l","0"];return `<div class="res-row"><span>Resultado: <span class="g-ours">${gf}</span> - <span class="g-rival">${ga}</span></span><span class="pts-badge ${cls}">${pts}</span></div>`};
 
 async function save(col,id,data){if(!db)return;try{await db.collection(col).doc(id).set(data)}catch(e){alert("No se pudo guardar. Revisa tu conexión.")}}
 async function rm(col,id){if(!db)return;try{await db.collection(col).doc(id).delete()}catch(e){}}
@@ -546,6 +554,7 @@ document.addEventListener("click",async e=>{
  if(["addM","delM","played","addG","delP","gnum","guest","kitEdit","ek","hist","ar","xadd","xdel","pedit"].includes(a)&&!guardAdmin())return;
  if(a==="tab"){animNav=(tab!==v||!!cur);swapSel=null;tab=v;cur=null;del=null;render();scrollTo(0,0)}
  else if(a==="vplayer"){playerProfileSheet(v)}
+ else if(a==="rh"){rivalHistorySheet(v)}
  else if(a==="open"){animNav=true;cur=v;render();scrollTo(0,0)}
  else if(a==="back"){animNav=true;cur=null;del=null;render();scrollTo(0,0)}
  else if(a==="addM"){if(!guardAdmin())return;const id=nid("m");const mv={date:$("#md").value||today(),rival:$("#mr").value.trim()||"Rival",time:$("#mtm").value,venue:$("#mvn").value.trim()};clrD(["md","mtm","mr","mvn"]);await save("matches",id,{...mv,kit:newKit,formation:"2-2-1",slots:[],bench:[],goals:{},assists:{},gf:0,ga:0,played:false,hist:mv.date<today()});cur=id}
