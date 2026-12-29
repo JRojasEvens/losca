@@ -343,7 +343,7 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 #wave-bg{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:165px;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(to top,rgba(0,0,0,1) 68%,rgba(0,0,0,0) 100%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 68%,rgba(0,0,0,0) 100%)}
 .wv-layer{position:absolute;left:0;bottom:0;width:200%;height:100%;will-change:transform}
 .wv-layer svg{width:100%;height:100%;display:block}
-/* All waves travel smoothly in ONE direction (right to left, like the sea) */
+/* All waves travel smoothly in ONE direction (left to right, in the direction of the curl) */
 .wv-1{opacity:.24;animation:wvSea 28s linear infinite}
 .wv-2{opacity:.34;animation:wvSea 20s linear infinite}
 .wv-3{opacity:.44;animation:wvSea 14s linear infinite}
@@ -354,8 +354,8 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 :root[data-theme="light"] .wv-2{color:#1d4e7d;opacity:.30}
 :root[data-theme="light"] .wv-3{color:#0f2b57;opacity:.38}
 @keyframes wvSea{
-  0%{transform:translate3d(0,0,0)}
-  100%{transform:translate3d(-50%,0,0)}
+  0%{transform:translate3d(-50%,0,0)}
+  100%{transform:translate3d(0,0,0)}
 }
 
 /* Blue Caracara plancus: beak faces LEFT naturally.
@@ -428,26 +428,23 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 <body>
 <div id="bird-sky" aria-hidden="true"></div>
 <div id="wave-bg" aria-hidden="true"><div class="wv-layer wv-1"><svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
- <path fill="currentColor" d="M0,108 C70,68 125,52 175,78 C215,98 250,42 330,30 C410,18 465,58 430,86 C400,108 365,86 382,68 C396,54 412,60 404,74 C368,66 320,86 348,118 C430,136 580,126 720,108 C790,68 845,52 895,78 C935,98 970,42 1050,30 C1130,18 1185,58 1150,86 C1120,108 1085,86 1102,68 C1116,54 1132,60 1124,74 C1088,66 1040,86 1068,118 C1150,136 1300,126 1440,108 L1440,165 L0,165 Z"/>
- <path fill="none" stroke="#dbeafe" stroke-width="2" stroke-opacity=".45" d="M290,42 C345,22 415,34 440,66 M305,54 C350,38 400,48 422,74 M1010,42 C1065,22 1135,34 1160,66 M1025,54 C1070,38 1120,48 1142,74"/>
+ <path fill="currentColor" d="M0,104 C62,72 118,54 172,72 C226,90 278,34 358,24 C432,15 488,52 454,84 C424,112 384,88 402,68 C416,52 434,58 424,74 C386,66 336,88 366,120 C456,138 600,124 720,104 C782,72 838,54 892,72 C946,90 998,34 1078,24 C1152,15 1208,52 1174,84 C1144,112 1104,88 1122,68 C1136,52 1154,58 1144,74 C1106,66 1056,88 1086,120 C1176,138 1320,124 1440,104 L1440,165 L0,165 Z"/>
+ <path fill="none" stroke="#dbeafe" stroke-width="2" stroke-opacity=".5" d="M268,48 C332,20 416,24 452,58 M290,62 C346,38 406,42 436,72 M988,48 C1052,20 1136,24 1172,58 M1010,62 C1066,38 1126,42 1156,72"/>
 </svg></div><div class="wv-layer wv-2"><svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
- <path fill="currentColor" d="M0,118 C85,82 150,36 225,28 C295,20 348,64 316,92 C288,114 252,92 268,74 C280,60 296,64 288,78 C252,70 202,94 232,126 C315,146 420,122 495,98 C565,76 640,134 720,118 C805,82 870,36 945,28 C1015,20 1068,64 1036,92 C1008,114 972,92 988,74 C1000,60 1016,64 1008,78 C972,70 922,94 952,126 C1035,146 1140,122 1215,98 C1285,76 1360,134 1440,118 L1440,165 L0,165 Z"/>
- <!-- Inner woodblock flow lines -->
- <path fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-opacity=".42" d="M90,98 C145,58 210,36 270,40 M120,114 C168,76 224,52 276,54 M810,98 C865,58 930,36 990,40 M840,114 C888,76 944,52 996,54"/>
- <!-- Hokusai-style curling foam crest claws -->
- <path fill="#e0f2fe" fill-opacity=".8" d="M180,38 C215,18 275,14 315,34 C332,42 342,56 336,70 C330,60 320,52 310,50 C318,62 320,76 312,86 C308,74 302,64 292,58 C298,70 296,82 288,90 C286,76 278,66 268,62 C272,48 258,36 240,36 C218,36 200,44 180,38 Z"/>
- <path fill="#e0f2fe" fill-opacity=".8" d="M900,38 C935,18 995,14 1035,34 C1052,42 1062,56 1056,70 C1050,60 1040,52 1030,50 C1038,62 1040,76 1032,86 C1028,74 1022,64 1012,58 C1018,70 1016,82 1008,90 C1006,76 998,66 988,62 C992,48 978,36 960,36 C938,36 920,44 900,38 Z"/>
+ <path fill="currentColor" d="M0,116 C82,78 148,30 232,22 C310,14 366,58 332,90 C302,118 262,92 280,72 C294,56 312,62 302,78 C264,68 210,92 242,126 C328,146 434,118 512,94 C582,72 644,132 720,116 C802,78 868,30 952,22 C1030,14 1086,58 1052,90 C1022,118 982,92 1000,72 C1014,56 1032,62 1022,78 C984,68 930,92 962,126 C1048,146 1154,118 1232,94 C1302,72 1364,132 1440,116 L1440,165 L0,165 Z"/>
+ <path fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-opacity=".48" d="M78,96 C140,52 214,26 280,30 M106,112 C164,70 226,46 286,48 M136,126 C188,88 238,66 290,66 M798,96 C860,52 934,26 1000,30 M826,112 C884,70 946,46 1006,48 M856,126 C908,88 958,66 1010,66"/>
+ <path fill="#e0f2fe" fill-opacity=".86" d="M174,34 C216,12 282,8 326,30 C346,40 356,56 348,72 C342,60 330,50 318,48 C328,62 328,78 318,90 C314,76 306,64 294,58 C302,72 298,86 288,94 C286,78 276,66 264,62 C270,46 254,32 234,32 C210,32 194,40 174,34 Z"/>
+ <path fill="#e0f2fe" fill-opacity=".86" d="M894,34 C936,12 1002,8 1046,30 C1066,40 1076,56 1068,72 C1062,60 1050,50 1038,48 C1048,62 1048,78 1038,90 C1034,76 1026,64 1014,58 C1022,72 1018,86 1008,94 C1006,78 996,66 984,62 C990,46 974,32 954,32 C930,32 914,40 894,34 Z"/>
 </svg></div><div class="wv-layer wv-3"><svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
- <path fill="currentColor" d="M0,128 C95,104 175,134 285,120 C395,106 465,54 545,48 C610,44 652,82 624,106 C600,126 570,104 584,88 C594,76 608,82 602,94 C570,86 525,108 552,134 C615,146 668,140 720,128 C815,104 895,134 1005,120 C1115,106 1185,54 1265,48 C1330,44 1372,82 1344,106 C1320,126 1290,104 1304,88 C1314,76 1328,82 1322,94 C1290,86 1245,108 1272,134 C1335,146 1388,140 1440,128 L1440,165 L0,165 Z"/>
- <!-- White foam crest + spray claws -->
- <path fill="#f0f9ff" fill-opacity=".86" d="M500,56 C538,36 592,34 628,54 C644,64 652,78 646,92 C640,80 630,72 618,70 C626,82 626,94 618,104 C614,92 606,82 596,76 C598,64 584,54 566,54 C544,54 522,62 500,56 Z"/>
- <path fill="#f0f9ff" fill-opacity=".86" d="M1220,56 C1258,36 1312,34 1348,54 C1364,64 1372,78 1366,92 C1360,80 1350,72 1338,70 C1346,82 1346,94 1338,104 C1334,92 1326,82 1316,76 C1318,64 1304,54 1286,54 C1264,54 1242,62 1220,56 Z"/>
- <!-- Sea spray droplets -->
- <g fill="#e0f2fe" fill-opacity=".72">
-  <circle cx="332" cy="36" r="2.2"/><circle cx="348" cy="48" r="1.7"/><circle cx="322" cy="24" r="1.8"/><circle cx="356" cy="60" r="1.4"/>
-  <circle cx="642" cy="54" r="2.2"/><circle cx="658" cy="66" r="1.6"/><circle cx="634" cy="42" r="1.8"/><circle cx="664" cy="78" r="1.4"/>
-  <circle cx="1052" cy="36" r="2.2"/><circle cx="1068" cy="48" r="1.7"/><circle cx="1042" cy="24" r="1.8"/><circle cx="1076" cy="60" r="1.4"/>
-  <circle cx="1362" cy="54" r="2.2"/><circle cx="1378" cy="66" r="1.6"/><circle cx="1354" cy="42" r="1.8"/><circle cx="1384" cy="78" r="1.4"/>
+ <path fill="currentColor" d="M0,126 C92,102 174,132 286,118 C396,104 468,48 552,42 C620,38 666,78 636,106 C610,130 576,104 592,86 C604,72 620,78 612,92 C578,84 530,108 558,136 C622,148 672,138 720,126 C812,102 894,132 1006,118 C1116,104 1188,48 1272,42 C1340,38 1386,78 1356,106 C1330,130 1296,104 1312,86 C1324,72 1340,78 1332,92 C1298,84 1250,108 1278,136 C1342,148 1392,138 1440,126 L1440,165 L0,165 Z"/>
+ <path fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-opacity=".44" d="M368,116 C428,76 488,52 548,50 M398,128 C452,92 504,70 554,68 M1088,116 C1148,76 1208,52 1268,50 M1118,128 C1172,92 1224,70 1274,68"/>
+ <path fill="#f0f9ff" fill-opacity=".9" d="M500,52 C542,30 600,28 638,50 C656,60 664,76 658,92 C652,78 640,68 626,66 C636,80 634,94 624,104 C620,90 612,80 600,74 C604,60 588,48 568,48 C546,48 524,58 500,52 Z"/>
+ <path fill="#f0f9ff" fill-opacity=".9" d="M1220,52 C1262,30 1320,28 1358,50 C1376,60 1384,76 1378,92 C1372,78 1360,68 1346,66 C1356,80 1354,94 1344,104 C1340,90 1332,80 1320,74 C1324,60 1308,48 1288,48 C1266,48 1244,58 1220,52 Z"/>
+ <g fill="#e0f2fe" fill-opacity=".78">
+  <circle cx="348" cy="34" r="2.2"/><circle cx="364" cy="46" r="1.6"/><circle cx="336" cy="22" r="1.8"/><circle cx="374" cy="58" r="1.3"/><circle cx="358" cy="68" r="1.1"/>
+  <circle cx="654" cy="50" r="2.3"/><circle cx="670" cy="62" r="1.6"/><circle cx="644" cy="38" r="1.8"/><circle cx="678" cy="76" r="1.4"/><circle cx="662" cy="86" r="1.2"/>
+  <circle cx="1068" cy="34" r="2.2"/><circle cx="1084" cy="46" r="1.6"/><circle cx="1056" cy="22" r="1.8"/><circle cx="1094" cy="58" r="1.3"/><circle cx="1078" cy="68" r="1.1"/>
+  <circle cx="1374" cy="50" r="2.3"/><circle cx="1390" cy="62" r="1.6"/><circle cx="1364" cy="38" r="1.8"/><circle cx="1398" cy="76" r="1.4"/><circle cx="1382" cy="86" r="1.2"/>
  </g>
 </svg></div></div>
 
@@ -558,7 +555,7 @@ const shirt=(k,s)=>LSTY==="pixel"?shirtP(k,s):shirtC(k,s);
 let rkM="";const POM_START="2026-11";
 const rkYm=()=>rkM||nowCL().d.slice(0,7);
 const pom=ym=>{const s={};players.forEach(p=>s[p.id]={p,rs:0,rn:0,mvp:0,pj:0});matches.filter(m=>m.played&&(m.date||"").slice(0,7)===ym).forEach(m=>{roster(m).forEach(id=>{if(!s[id])return;s[id].pj++;const r=rAvg(m,id);if(r.n){s[id].rs+=r.a;s[id].rn++}});mvps(m).forEach(id=>{if(s[id])s[id].mvp++})});
-return Object.values(s).filter(r=>r.pj>0&&(r.rn||r.mvp)).map(r=>{const nt=r.rn?r.rs/r.rn:0;return {...r,nt,sc:nt+.5*r.mvp}}).sort((a,b)=>b.sc-a.sc||b.mvp-a.mvp||b.nt-a.nt)};
+return Object.values(s).filter(r=>r.pj>0&&(r.rn||r.mvp)).map(r=>{const nt=r.rn?r.rs/r.rn:0;return {...r,nt,sc:nt}}).sort((a,b)=>b.nt-a.nt||b.mvp-a.mvp||b.pj-a.pj)};
 const pomCard=()=>{const ym=rkYm(),l=pom(ym),nm=new Date(ym+"-15T12:00").toLocaleDateString("es",{month:"long",year:"numeric"}),w=l[0],cur=nowCL().d.slice(0,7);
 const row=(r,i)=>`<div class="pom-row"><span class="row" style="gap:8px"><b>${i+1}</b>${av(r.p,28)}<span>${esc(sname(r.p))}</span></span><b>${r.sc.toFixed(1)}</b></div>`;
 return `<div class="card"><div class="row sp" style="padding-bottom:8px;border-bottom:1px solid var(--line)"><button class="sm" data-a="rkm" data-v="-1" ${ym<=POM_START?"disabled":""}>‹</button><b style="text-transform:capitalize">Jugador del mes · ${esc(nm)}</b><button class="sm" data-a="rkm" data-v="1" ${ym>=cur?"disabled":""}>›</button></div>${w?`<div class="pom-row"><span class="row" style="gap:10px"><span style="position:relative">${av(w.p,44)}<span class="crown" style="position:absolute;right:-4px;top:-8px;font-size:16px">★</span></span><b style="font-size:16px">${esc(sname(w.p))}</b></span><b style="font-size:16px">${w.sc.toFixed(1)}</b></div>${l.slice(1,3).map((r,i)=>row(r,i+1)).join("")}`:`<p class="mut" style="margin-top:8px">Aún no hay datos este mes.</p>`}</div>`};
