@@ -320,10 +320,29 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 .theme-sq svg{width:20px;height:20px;display:block;color:#fff}
 :root[data-theme="light"] .theme-sq svg{color:#000}
 
+
+#bird-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1}
+.fly-bird{position:fixed;left:0;top:0;width:86px;height:52px;pointer-events:none;z-index:0;opacity:0;will-change:transform,opacity;color:#e8eefb}
+:root[data-theme="light"] .fly-bird{color:#0f2347}
+.fly-bird svg{width:100%;height:100%;display:block;overflow:visible}
+.fly-bird .wing-l,.fly-bird .wing-r{transform-box:fill-box;transform-origin:center bottom}
+.fly-bird.go-r .wing-l,.fly-bird.go-l .wing-l{animation:wingFlap .55s ease-in-out infinite alternate}
+.fly-bird.go-r .wing-r,.fly-bird.go-l .wing-r{animation:wingFlapR .55s ease-in-out infinite alternate}
+@keyframes wingFlap{0%{transform:scaleY(1) rotate(0deg)}100%{transform:scaleY(.28) rotate(-10deg)}}
+@keyframes wingFlapR{0%{transform:scaleY(1) rotate(0deg)}100%{transform:scaleY(.28) rotate(10deg)}}
+@keyframes flyR{0%{transform:translate3d(-120px,var(--by,28vh),0) scale(var(--bs,1)) rotate(-6deg);opacity:0}8%{opacity:var(--bo,.16)}50%{transform:translate3d(50vw,calc(var(--by,28vh) - 24px),0) scale(var(--bs,1)) rotate(3deg);opacity:var(--bo,.16)}92%{opacity:var(--bo,.16)}100%{transform:translate3d(calc(100vw + 120px),calc(var(--by,28vh) - 6px),0) scale(var(--bs,1)) rotate(-4deg);opacity:0}}
+@keyframes flyL{0%{transform:translate3d(calc(100vw + 120px),var(--by,28vh),0) scaleX(-1) scale(var(--bs,1)) rotate(-6deg);opacity:0}8%{opacity:var(--bo,.16)}50%{transform:translate3d(50vw,calc(var(--by,28vh) - 24px),0) scaleX(-1) scale(var(--bs,1)) rotate(3deg);opacity:var(--bo,.16)}92%{opacity:var(--bo,.16)}100%{transform:translate3d(-120px,calc(var(--by,28vh) - 6px),0) scaleX(-1) scale(var(--bs,1)) rotate(-4deg);opacity:0}}
+.fly-bird.go-r{animation:flyR var(--bd,11s) linear forwards}
+.fly-bird.go-l{animation:flyL var(--bd,11s) linear forwards}
+@media (prefers-reduced-motion:reduce){#bird-sky{display:none!important}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
+<div id="bird-sky" aria-hidden="true"></div>
+
 <header id="hd"></header>
 <main id="app"><p class="mut">Cargando…</p></main>
 <nav id="nav"></nav>
@@ -771,6 +790,32 @@ async function boot(){
  if(sess&&au.mode!=="np")startApp();
 }
 boot();
+
+(function initBird(){
+ const sky=document.getElementById("bird-sky");
+ if(!sky||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
+ const BIRD_SVG=`<svg viewBox="0 0 120 72" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M56 38c8-3 18-3 26-1 5 1 10 3 13 5l5-1c2 0 4 1 5 2l-4 2c-3 1-6 1-9 0-6 2-15 5-25 5-7 0-14-1-19-3l-14 5 5-6-10 2 8-6c4-2 10-3 16-4z"/><path class="wing-l" d="M62 37c-3-10-12-20-26-26l-9-3 6 7-8-2 8 8-7 1 10 6-5 2c9 4 19 6 29 7z"/><path class="wing-r" d="M74 37c2-9 9-18 20-24l8-4-5 6 7-1-7 7 6 1-9 5c-6 3-13 5-20 10z"/><circle cx="91" cy="40.5" r="1.2" opacity=".45"/></svg>`;
+ function spawn(){
+  if(document.hidden){setTimeout(spawn,8000);return}
+  const el=document.createElement("div");
+  const goRight=Math.random()>.45;
+  const dur=9+Math.random()*5;
+  const topVh=14+Math.random()*58;
+  const scale=(0.75+Math.random()*0.45).toFixed(2);
+  const op=(0.11+Math.random()*0.09).toFixed(2);
+  el.className="fly-bird "+(goRight?"go-r":"go-l");
+  el.style.setProperty("--by",topVh.toFixed(1)+"vh");
+  el.style.setProperty("--bd",dur.toFixed(1)+"s");
+  el.style.setProperty("--bs",scale);
+  el.style.setProperty("--bo",op);
+  el.innerHTML=BIRD_SVG;
+  sky.appendChild(el);
+  setTimeout(()=>{el.remove()},(dur+0.6)*1000);
+  setTimeout(spawn,(12+Math.random()*12)*1000);
+ }
+ setTimeout(spawn,2200);
+})();
+
 </script>
 </body>
 </html>
