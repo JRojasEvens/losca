@@ -315,6 +315,7 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 .pom-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .pom-row:last-child{border-bottom:none}
 .theme-corner{position:fixed;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px;margin:0}
+.theme-corner.inline{position:static;justify-content:flex-end;margin:12px 0 6px}
 .theme-sq{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:var(--tx)}
 .theme-sq.on{border-color:#3fb5a0;box-shadow:0 0 0 2px #3fb5a055;background:color-mix(in srgb,#3fb5a0 14%,var(--card))}
 .theme-sq svg{width:20px;height:20px;display:block;color:#fff}
@@ -339,8 +340,8 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 
 
 /* Blue Caracara plancus (direction fixed: always beak-first, fluid organic flight & altitude above waves) & Hokusai waves (one direction) */
-#bird-sky{position:fixed;left:0;right:0;top:0;bottom:calc(168px + env(safe-area-inset-bottom,0px));overflow:hidden;pointer-events:none;z-index:0}
-#wave-bg{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:165px;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(to top,rgba(0,0,0,1) 68%,rgba(0,0,0,0) 100%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 68%,rgba(0,0,0,0) 100%)}
+#bird-sky{position:fixed;left:0;right:0;top:0;bottom:calc(146px + env(safe-area-inset-bottom,0px));overflow:hidden;pointer-events:none;z-index:0}
+#wave-bg{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:94px;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(to top,rgba(0,0,0,1) 70%,rgba(0,0,0,0) 100%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 70%,rgba(0,0,0,0) 100%)}
 .wv-layer{position:absolute;left:0;bottom:0;width:200%;height:100%;will-change:transform}
 .wv-layer svg{width:100%;height:100%;display:block}
 /* All waves travel smoothly in ONE direction (left to right, in the direction of the curl) */
@@ -667,7 +668,7 @@ function render(){if(drag)return;
  const ni=TABS.findIndex(t=>t[0]===tab);[...nv.querySelectorAll("button")].forEach((b,i)=>b.classList.toggle("on",i===ni));const ind=nv.querySelector(".ind");if(ind)ind.style.transform="translateX("+ni*100+"%)";
  if(!ready){onbSync();authSync();return}
  const m=cur&&matches.find(x=>x.id===cur);
- $("#app").innerHTML=tab==="home"?vHome():tab==="team"?vTeam():tab==="rank"?vRank():tab==="squad"?vSquad():m?vMatch(m):vMatches();restore();onbSync();authSync();runAcc();const tb=$("#theme-bar");if(tb){if(tab==="squad"&&!cur){tb.style.display="flex";tb.innerHTML=`<button type="button" class="theme-sq${THEME==="light"?" on":""}" data-a="theme" data-v="light" aria-label="Modo claro" title="Modo claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><button type="button" class="theme-sq${THEME==="dark"?" on":""}" data-a="theme" data-v="dark" aria-label="Modo oscuro" title="Modo oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>`}else{tb.style.display="none"}}if(animNav){animNav=false;const ap=$("#app");ap.classList.remove("vin");void ap.offsetWidth;ap.classList.add("vin")}
+ $("#app").innerHTML=tab==="home"?vHome():tab==="team"?vTeam():tab==="rank"?vRank():tab==="squad"?vSquad():m?vMatch(m):vMatches();restore();onbSync();authSync();runAcc();const tb=$("#theme-bar");if(tb){const btns=`<button type="button" class="theme-sq${THEME==="light"?" on":""}" data-a="theme" data-v="light" aria-label="Modo claro" title="Modo claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><button type="button" class="theme-sq${THEME==="dark"?" on":""}" data-a="theme" data-v="dark" aria-label="Modo oscuro" title="Modo oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>`;const inl=tab==="squad"&&!cur&&(posOpen.ME||posOpen.RV);if(tab==="squad"&&!cur&&!inl){tb.style.display="flex";tb.innerHTML=btns}else{tb.style.display="none"}if(inl){const slot=$("#app");if(slot){const d=document.createElement("div");d.className="theme-corner inline";d.innerHTML=btns;slot.appendChild(d)}}}if(animNav){animNav=false;const ap=$("#app");ap.classList.remove("vin");void ap.offsetWidth;ap.classList.add("vin")}
 }
 function homeCard(m,i,n){
  const op=(openH===undefined?(weekM()[0]||{}).id:openH)===m.id;
@@ -928,20 +929,21 @@ boot();
   const goRight=Math.random()>.5;
   const dur=12+Math.random()*5;
   const flap=(2.4+Math.random()*0.8).toFixed(2);
-  // Random altitude inside #bird-sky (can go low near the top of #bird-sky's bottom boundary, never touching waves)
-  const skyH=sky.clientHeight||Math.max(220,window.innerHeight-230);
+  // Straighter flight path at a random altitude inside #bird-sky (never touching the waves)
+  const skyH=sky.clientHeight||Math.max(240,window.innerHeight-200);
   const birdH=84;
-  const maxY=Math.max(24,skyH-birdH-18);
-  const minY=10;
-  const randY=()=>Math.round(minY+Math.random()*(maxY-minY));
+  const maxY=Math.max(24,skyH-birdH-14);
+  const minY=12;
+  const baseY=Math.round(minY+Math.random()*(maxY-minY));
+  const jitter=()=>Math.max(minY,Math.min(maxY,Math.round(baseY+(Math.random()*28-14))));
   const scale=(0.74+Math.random()*0.38).toFixed(2);
   const op=(0.36+Math.random()*0.18).toFixed(2);
   el.className="fly-bird "+(goRight?"go-r":"go-l");
-  el.style.setProperty("--y0",randY()+"px");
-  el.style.setProperty("--y1",randY()+"px");
-  el.style.setProperty("--y2",randY()+"px");
-  el.style.setProperty("--y3",randY()+"px");
-  el.style.setProperty("--y4",randY()+"px");
+  el.style.setProperty("--y0",baseY+"px");
+  el.style.setProperty("--y1",jitter()+"px");
+  el.style.setProperty("--y2",jitter()+"px");
+  el.style.setProperty("--y3",jitter()+"px");
+  el.style.setProperty("--y4",baseY+"px");
   el.style.setProperty("--bd",dur.toFixed(1)+"s");
   el.style.setProperty("--wf",flap+"s");
   el.style.setProperty("--bs",scale);
