@@ -232,8 +232,8 @@ h2{text-align:center}
 .vin{animation:vin .26s cubic-bezier(.2,.7,.2,1)}
 .sheet{animation:fadeIn .18s ease-out}
 .sheet>div{animation:sheetUp .26s cubic-bezier(.2,.7,.2,1)}
-.acc{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s cubic-bezier(.2,.7,.2,1),opacity .24s ease}
-.acc.open{grid-template-rows:1fr;opacity:1}
+.acc{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px);transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1),opacity .28s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+.acc.open{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
 .acc-in{overflow:hidden;min-height:0}
 nav button{transition:color .2s,border-color .2s}
 button:not(.slot),.card[data-a]{transition:transform .12s ease,background-color .18s,border-color .18s,box-shadow .18s,color .18s}
@@ -314,8 +314,8 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 .stat-grid .cnt{justify-content:center}
 .pom-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .pom-row:last-child{border-bottom:none}
-.theme-corner{position:fixed;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px;margin:0;transition:opacity .2s ease}
-.theme-corner.inline{position:static;justify-content:flex-end;margin:12px 0 6px}
+.theme-corner{position:fixed;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px;margin:0;transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1)}
+.theme-corner.inline{position:static;justify-content:flex-end;margin:12px 0 6px;animation:vin .28s cubic-bezier(.22,1,.36,1)}
 .theme-sq{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:var(--tx)}
 .theme-sq.on{border-color:#3fb5a0;box-shadow:0 0 0 2px #3fb5a055;background:color-mix(in srgb,#3fb5a0 14%,var(--card))}
 .theme-sq svg{width:20px;height:20px;display:block;color:#fff}
@@ -368,35 +368,41 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 .fly-bird svg{width:100%;height:100%;display:block;overflow:visible}
 
 /* Fluid, continuous wing flap + glide (no stiff snaps) */
-.fly-bird .wing-far{transform-box:fill-box;transform-origin:90% 74%;animation:caracaraFar var(--wf,2.8s) cubic-bezier(.37,0,.63,1) infinite}
-.fly-bird .wing-near{transform-box:fill-box;transform-origin:14% 86%;animation:caracaraNear var(--wf,2.8s) cubic-bezier(.37,0,.63,1) infinite}
-.fly-bird .bird-body{transform-origin:50% 58%;animation:caracaraBody var(--wf,2.8s) cubic-bezier(.37,0,.63,1) infinite}
+.fly-bird .wing-upper{transform-box:fill-box;transform-origin:24% 84%;animation:caracaraUp var(--wf,2.6s) cubic-bezier(.42,0,.58,1) infinite}
+.fly-bird .wing-lower{transform-box:fill-box;transform-origin:78% 16%;animation:caracaraLo var(--wf,2.6s) cubic-bezier(.42,0,.58,1) infinite}
+.fly-bird .bird-tail{transform-box:fill-box;transform-origin:8% 52%;animation:caracaraTail var(--wf,2.6s) ease-in-out infinite}
+.fly-bird .bird-body{transform-origin:52% 52%;animation:caracaraBody var(--wf,2.6s) ease-in-out infinite}
 
-@keyframes caracaraNear{
+@keyframes caracaraUp{
   0%{transform:rotate(0deg) scaleY(1)}
-  18%{transform:rotate(20deg) scaleY(.68)}
-  36%{transform:rotate(-5deg) scaleY(1.04)}
-  54%{transform:rotate(18deg) scaleY(.70)}
-  72%{transform:rotate(-2deg) scaleY(1.01)}
-  86%{transform:rotate(3deg) scaleY(.96)}
+  16%{transform:rotate(16deg) scaleY(.74)}
+  34%{transform:rotate(-6deg) scaleY(1.05)}
+  52%{transform:rotate(14deg) scaleY(.76)}
+  70%{transform:rotate(-3deg) scaleY(1.02)}
+  86%{transform:rotate(2deg) scaleY(.97)}
   100%{transform:rotate(0deg) scaleY(1)}
 }
-@keyframes caracaraFar{
+@keyframes caracaraLo{
   0%{transform:rotate(0deg) scaleY(1)}
-  18%{transform:rotate(-16deg) scaleY(.76)}
-  36%{transform:rotate(5deg) scaleY(1.03)}
-  54%{transform:rotate(-14deg) scaleY(.78)}
-  72%{transform:rotate(2deg) scaleY(1.01)}
-  86%{transform:rotate(-3deg) scaleY(.96)}
+  16%{transform:rotate(-15deg) scaleY(.72)}
+  34%{transform:rotate(6deg) scaleY(1.04)}
+  52%{transform:rotate(-13deg) scaleY(.75)}
+  70%{transform:rotate(3deg) scaleY(1.01)}
+  86%{transform:rotate(-2deg) scaleY(.98)}
   100%{transform:rotate(0deg) scaleY(1)}
+}
+@keyframes caracaraTail{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-2.5deg)}
+  60%{transform:rotate(2deg)}
 }
 @keyframes caracaraBody{
   0%{transform:translateY(0px) rotate(0deg)}
-  18%{transform:translateY(-4px) rotate(-1.5deg)}
-  36%{transform:translateY(1.5px) rotate(1deg)}
-  54%{transform:translateY(-3.5px) rotate(-1.2deg)}
-  72%{transform:translateY(1px) rotate(.6deg)}
-  86%{transform:translateY(-2px) rotate(-.4deg)}
+  16%{transform:translateY(-3.5px) rotate(-1.4deg)}
+  34%{transform:translateY(1.8px) rotate(1.1deg)}
+  52%{transform:translateY(-3px) rotate(-1deg)}
+  70%{transform:translateY(1.2px) rotate(.6deg)}
+  86%{transform:translateY(-1.5px) rotate(-.3deg)}
   100%{transform:translateY(0px) rotate(0deg)}
 }
 
@@ -581,7 +587,7 @@ const accShown=new Set();let animNav=false;
 const acc=(key,html)=>`<div class="acc${accShown.has(key)?" open":""}" data-k="${key}"><div class="acc-in">${html}</div></div>`;
 const runAcc=()=>{const els=[...document.querySelectorAll(".acc")],keys=new Set(els.map(e=>e.dataset.k));[...accShown].forEach(k=>{if(!keys.has(k))accShown.delete(k)});els.forEach(el=>{if(!el.classList.contains("open"))requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));accShown.add(el.dataset.k)})};
 const themeBtnsHtml=()=>`<button type="button" class="theme-sq${THEME==="light"?" on":""}" data-a="theme" data-v="light" aria-label="Modo claro" title="Modo claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><button type="button" class="theme-sq${THEME==="dark"?" on":""}" data-a="theme" data-v="dark" aria-label="Modo oscuro" title="Modo oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>`;
-const closeAcc=(key,fn)=>{const el=document.querySelector('.acc[data-k="'+key+'"]');if(key==="ME"||key==="RV"){const tb=$("#theme-bar");if(tb&&tab==="squad"&&!cur){tb.style.display="flex";if(!tb.innerHTML)tb.innerHTML=themeBtnsHtml()}document.querySelectorAll(".theme-corner.inline").forEach(x=>x.style.visibility="hidden")}if(el&&el.classList.contains("open")){el.classList.remove("open");setTimeout(()=>{accShown.delete(key);fn()},280)}else{accShown.delete(key);fn()}};
+const closeAcc=(key,fn)=>{const el=document.querySelector('.acc[data-k="'+key+'"]');if(key==="ME"||key==="RV"){const tb=$("#theme-bar");if(tb&&tab==="squad"&&!cur){tb.style.display="flex";if(!tb.innerHTML)tb.innerHTML=themeBtnsHtml()}document.querySelectorAll(".theme-corner.inline").forEach(x=>x.style.visibility="hidden")}if(el&&el.classList.contains("open")){el.classList.remove("open");setTimeout(()=>{accShown.delete(key);fn()},360)}else{accShown.delete(key);fn()}};
 const isAdmin=()=>canEdit();
 const guardAdmin=()=>{if(canEdit())return true;alert("Solo el administrador puede hacer esto");return false};
 const pedSheet=(p,cb)=>{const el=$("#sheet");el.className="sheet";el.innerHTML=`<div><b>Editar jugador</b><div class="row" style="margin-top:12px"><input id="pe1" value="${esc(p.name||"")}" placeholder="Nombre"><input id="pe2" type="number" min="0" value="${esc(p.number||"")}" placeholder="Nº" style="width:78px"></div><select id="pe3" style="margin-top:8px">${POS.map(x=>`<option ${PC[x]===pc(p.pos)?"selected":""}>${x}</option>`).join("")}</select><button class="p" data-ok="1" style="margin-top:10px">Guardar</button></div>`;el.onclick=e=>{if(e.target.closest("[data-ok]")){const n=$("#pe1").value.trim();if(n)cb({name:n,number:$("#pe2").value,pos:$("#pe3").value});el.className="";el.innerHTML=""}else if(e.target===el){el.className="";el.innerHTML=""}}};
@@ -669,7 +675,7 @@ function render(){if(drag)return;
  const ni=TABS.findIndex(t=>t[0]===tab);[...nv.querySelectorAll("button")].forEach((b,i)=>b.classList.toggle("on",i===ni));const ind=nv.querySelector(".ind");if(ind)ind.style.transform="translateX("+ni*100+"%)";
  if(!ready){onbSync();authSync();return}
  const m=cur&&matches.find(x=>x.id===cur);
- $("#app").innerHTML=tab==="home"?vHome():tab==="team"?vTeam():tab==="rank"?vRank():tab==="squad"?vSquad():m?vMatch(m):vMatches();restore();onbSync();authSync();runAcc();const tb=$("#theme-bar");if(tb){const btns=themeBtnsHtml();const inl=tab==="squad"&&!cur&&(posOpen.ME||posOpen.RV);if(tab==="squad"&&!cur&&!inl){tb.style.display="flex";tb.innerHTML=btns}else{tb.style.display="none"}if(inl){const slot=$("#app");if(slot){const d=document.createElement("div");d.className="theme-corner inline";d.innerHTML=btns;slot.appendChild(d)}}}if(animNav){animNav=false;const ap=$("#app");ap.classList.remove("vin");void ap.offsetWidth;ap.classList.add("vin")}
+ $("#app").innerHTML=tab==="home"?vHome():tab==="team"?vTeam():tab==="rank"?vRank():tab==="squad"?vSquad():m?vMatch(m):vMatches();restore();onbSync();authSync();runAcc();const tb=$("#theme-bar");if(tb){const btns=themeBtnsHtml();if(tab==="squad"&&!cur){tb.innerHTML=btns;tb.style.display="flex";const slot=$("#app");const oldInl=slot?slot.querySelector(".theme-corner.inline"):null;if(oldInl)oldInl.remove();if(posOpen.ME||posOpen.RV){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(tab!=="squad"||cur||!(posOpen.ME||posOpen.RV))return;const accEl=document.querySelector('.acc[data-k="'+(posOpen.ME?"ME":"RV")+'"]');if(!accEl)return;const r=accEl.getBoundingClientRect();const limit=window.innerHeight-132;if(r.bottom>limit){tb.style.display="none";if(slot&&!slot.querySelector(".theme-corner.inline")){const d=document.createElement("div");d.className="theme-corner inline";d.innerHTML=btns;slot.appendChild(d)}}else{tb.style.display="flex"}}))}}else{tb.style.display="none"}}if(animNav){animNav=false;const ap=$("#app");ap.classList.remove("vin");void ap.offsetWidth;ap.classList.add("vin")}
 }
 function homeCard(m,i,n){
  const op=(openH===undefined?(weekM()[0]||{}).id:openH)===m.id;
@@ -902,26 +908,45 @@ boot();
  const sky=document.getElementById("bird-sky");
  if(!sky||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
  // Blue Caracara plancus matching real flight pose (beak faces LEFT naturally)
- const BIRD_SVG=`<div class="bird-flip"><svg class="bird-body" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
-  <!-- Far wing (extended forward-left with curled tip) -->
-  <g class="wing-far">
-   <path fill="#1e4976" d="M84 78 C64 76 48 80 34 79 C24 78 18 72 13 65 C18 68 25 71 33 72 C48 73 66 72 86 73 Z"/>
-   <path fill="#3d73a3" d="M34 79 C26 78 20 73 16 68 C22 72 28 75 35 76 Z"/>
+ const BIRD_SVG=`<div class="bird-flip"><svg class="bird-body" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+  <!-- Upper wing (matching splayed primaries + pale tips from photo) -->
+  <g class="wing-upper">
+   <path fill="#1b1411" d="M112 72 C108 56 106 42 108 26 L104 12 L113 24 L112 8 L120 22 L122 5 L127 21 L133 7 L134 25 L143 13 L140 31 L151 22 L144 41 C146 56 142 70 132 82 Z"/>
+   <!-- White/cream barred patch at base of primaries -->
+   <path fill="#e7e1d5" d="M110 29 C116 26 126 26 135 30 L132 39 C124 35 116 35 109 37 Z"/>
+   <path fill="#6d4c33" opacity=".7" d="M108 26 L104 12 L111 23 Z M114 23 L112 8 L118 22 Z M121 22 L122 5 L126 21 Z M128 22 L133 7 L132 23 Z M135 26 L143 13 L138 28 Z"/>
+   <!-- Soft warm brown trailing feather sheen -->
+   <path fill="#4c3525" opacity=".75" d="M134 38 C142 46 144 60 137 74 C134 62 132 50 134 38 Z"/>
   </g>
-  <!-- Body, tail & tucked feet -->
-  <path fill="#123156" d="M84 76 C94 74 106 76 116 83 C124 88 134 89 144 90 L132 95 C120 96 106 94 94 89 C84 85 78 82 77 79 C78 76 80 75 84 76 Z"/>
-  <!-- Lighter blue-grey chest/neck feathers (crest palette) -->
-  <path fill="#4f83b0" d="M82 75 C89 74 96 76 101 80 C96 82 88 83 82 81 C78 79 78 76 82 75 Z"/>
-  <!-- Hooked Caracara beak -->
-  <path fill="#7fb0d6" d="M77 77 C74 77 71 78.5 70 81 C72 81.2 74.5 81 77.5 80 Z"/>
-  <circle cx="79.5" cy="77.2" r="1.2" fill="#e0f2fe"/>
-  <!-- Near wing (raised high back-right with splayed primary feathers) -->
-  <g class="wing-near">
-   <path fill="#163a66" d="M98 76 C106 58 116 40 128 24 L134 10 L131 28 L143 6 L136 30 L153 11 L141 34 L158 20 L143 39 L149 36 C140 52 128 67 112 80 Z"/>
-   <!-- Inner feather highlight in slate blue -->
-   <path fill="#3f73a0" d="M108 72 C116 58 124 44 134 32 C131 44 124 58 114 74 Z"/>
-   <path fill="#6ea2cb" opacity=".65" d="M128 24 L134 10 L132 23 Z M136 27 L143 6 L138 26 Z M140 31 L153 11 L141 32 Z"/>
+  <!-- Fanned barred tail -->
+  <g class="bird-tail">
+   <path fill="#d8d1c2" d="M138 78 L168 62 C178 68 184 78 184 90 L144 96 Z"/>
+   <!-- Dark terminal tail band -->
+   <path fill="#2d2018" d="M166 61 C178 68 184 79 184 91 L176 92 C176 81 171 72 162 66 Z"/>
+   <!-- Subtle tail bars -->
+   <path fill="none" stroke="#5b4636" stroke-width="1.2" opacity=".55" d="M148 75 L154 94 M156 70 L163 93 M164 66 L171 92"/>
   </g>
+  <!-- Lower wing (extended forward-downward with splayed curved tips) -->
+  <g class="wing-lower">
+   <path fill="#18120f" d="M104 88 C94 102 82 114 68 124 L56 131 L67 129 L53 141 L69 135 L60 151 L75 139 L71 155 L82 141 L84 156 L91 139 L106 124 C114 112 118 100 116 90 Z"/>
+   <!-- Pale underside patch on lower primaries -->
+   <path fill="#e7e1d5" d="M74 123 C82 120 90 122 96 129 L88 140 C81 135 74 134 67 135 Z"/>
+   <path fill="#6d4c33" opacity=".7" d="M68 124 L56 131 L65 129 Z M72 132 L53 141 L68 136 Z M76 137 L60 151 L74 140 Z M80 140 L71 155 L81 142 Z"/>
+  </g>
+  <!-- Dark torso & wings base -->
+  <path fill="#1a1310" d="M98 76 C108 72 124 72 138 78 C144 82 144 92 136 96 C122 100 106 96 96 88 C92 84 93 79 98 76 Z"/>
+  <!-- Tucked yellow-orange legs/talons -->
+  <path fill="none" stroke="#d99326" stroke-width="3" stroke-linecap="round" d="M138 89 L160 88 M142 93 L164 90"/>
+  <!-- Cream/white neck & breast with dark barring -->
+  <path fill="#efeae0" d="M84 82 C91 75 100 73 108 76 C105 84 98 92 88 92 C83 92 81 87 84 82 Z"/>
+  <path fill="none" stroke="#2c221d" stroke-width="1" opacity=".55" d="M92 77 L99 88 M96 75 L103 86 M101 75 L106 83"/>
+  <!-- Dark cap on crown -->
+  <path fill="#261b16" d="M81 81 C84 76 90 74 96 76 C92 78 86 80 82 83 Z"/>
+  <!-- Orange-red cere / face skin -->
+  <path fill="#e05a2b" d="M74 84 C77 80 81 79 84 81 C85 84 83 87 79 88 C75 88 73 86 74 84 Z"/>
+  <!-- Hooked blue-grey beak -->
+  <path fill="#7c8f99" d="M74 84 C70 84 67 86 66 89 C69 89.5 72 88.5 75 87 Z"/>
+  <circle cx="80" cy="82.5" r="1.3" fill="#1b1411"/>
  </svg></div>`;
  function spawn(){
   if(document.hidden){setTimeout(spawn,7000);return}
