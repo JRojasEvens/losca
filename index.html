@@ -338,91 +338,88 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 @media (prefers-reduced-motion:reduce){#bird-sky{display:none!important}}
 
 
-/* Blue Caracara plancus (exact flight pose + organic flap/glide) & Hokusai-style curling waves */
-#bird-sky{position:fixed;left:0;right:0;top:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));overflow:hidden;pointer-events:none;z-index:0}
-#wave-bg{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:148px;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(to top,rgba(0,0,0,1) 62%,rgba(0,0,0,0) 100%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 62%,rgba(0,0,0,0) 100%)}
+/* Blue Caracara plancus (direction fixed: always beak-first, fluid organic flight & altitude above waves) & Hokusai waves (one direction) */
+#bird-sky{position:fixed;left:0;right:0;top:0;bottom:calc(168px + env(safe-area-inset-bottom,0px));overflow:hidden;pointer-events:none;z-index:0}
+#wave-bg{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:165px;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(to top,rgba(0,0,0,1) 68%,rgba(0,0,0,0) 100%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 68%,rgba(0,0,0,0) 100%)}
 .wv-layer{position:absolute;left:0;bottom:0;width:200%;height:100%;will-change:transform}
 .wv-layer svg{width:100%;height:100%;display:block}
-.wv-1{opacity:.22;animation:wvCurl1 24s linear infinite}
-.wv-2{opacity:.30;animation:wvCurl2 17s linear infinite}
-.wv-3{opacity:.36;animation:wvCurl3 12s ease-in-out infinite alternate}
-:root[data-theme="dark"] .wv-1{color:#3b76a8}
-:root[data-theme="dark"] .wv-2{color:#215482}
-:root[data-theme="dark"] .wv-3{color:#12385e}
-:root[data-theme="light"] .wv-1{color:#4a86b8;opacity:.20}
-:root[data-theme="light"] .wv-2{color:#1d4e7d;opacity:.28}
-:root[data-theme="light"] .wv-3{color:#0f2b57;opacity:.34}
-@keyframes wvCurl1{
-  0%{transform:translate3d(0,4px,0)}
-  50%{transform:translate3d(-25%,-6px,0)}
-  100%{transform:translate3d(-50%,4px,0)}
-}
-@keyframes wvCurl2{
-  0%{transform:translate3d(-50%,2px,0)}
-  50%{transform:translate3d(-25%,-8px,0)}
-  100%{transform:translate3d(0,2px,0)}
-}
-@keyframes wvCurl3{
-  0%{transform:translate3d(0,0,0) scaleY(1)}
-  50%{transform:translate3d(-12%,-9px,0) scaleY(1.07)}
-  100%{transform:translate3d(-24%,3px,0) scaleY(.95)}
+/* All waves travel smoothly in ONE direction (right to left, like the sea) */
+.wv-1{opacity:.24;animation:wvSea 28s linear infinite}
+.wv-2{opacity:.34;animation:wvSea 20s linear infinite}
+.wv-3{opacity:.44;animation:wvSea 14s linear infinite}
+:root[data-theme="dark"] .wv-1{color:#356f9e}
+:root[data-theme="dark"] .wv-2{color:#1f5280}
+:root[data-theme="dark"] .wv-3{color:#0f3459}
+:root[data-theme="light"] .wv-1{color:#4a86b8;opacity:.22}
+:root[data-theme="light"] .wv-2{color:#1d4e7d;opacity:.30}
+:root[data-theme="light"] .wv-3{color:#0f2b57;opacity:.38}
+@keyframes wvSea{
+  0%{transform:translate3d(0,0,0)}
+  100%{transform:translate3d(-50%,0,0)}
 }
 
-/* Blue Caracara plancus matching real flight pose (wing left extended, wing right high w/ splayed primaries) */
-.fly-bird{position:fixed;left:0;top:0;width:118px;height:86px;pointer-events:none;z-index:0;opacity:0;will-change:transform,opacity}
+/* Blue Caracara plancus: beak faces LEFT naturally.
+   - go-l (moving right -> left): NO horizontal flip (faces left = beak first)
+   - go-r (moving left -> right): scaleX(-1) (faces right = beak first) */
+.fly-bird{position:fixed;left:0;top:0;width:116px;height:84px;pointer-events:none;z-index:0;opacity:0;will-change:transform,opacity}
+.fly-bird .bird-flip{width:100%;height:100%;transform-origin:50% 50%}
+.fly-bird.go-r .bird-flip{transform:scaleX(-1)}
 .fly-bird svg{width:100%;height:100%;display:block;overflow:visible}
-.fly-bird .wing-far{transform-box:fill-box;transform-origin:92% 72%;animation:caracaraFar var(--wf,2.4s) cubic-bezier(.42,0,.58,1) infinite}
-.fly-bird .wing-near{transform-box:fill-box;transform-origin:12% 88%;animation:caracaraNear var(--wf,2.4s) cubic-bezier(.42,0,.58,1) infinite}
-.fly-bird .bird-body{transform-origin:50% 58%;animation:caracaraBody var(--wf,2.4s) ease-in-out infinite}
 
-/* Natural flap bursts + gliding rhythm of Caracara plancus */
+/* Fluid, continuous wing flap + glide (no stiff snaps) */
+.fly-bird .wing-far{transform-box:fill-box;transform-origin:90% 74%;animation:caracaraFar var(--wf,2.8s) cubic-bezier(.37,0,.63,1) infinite}
+.fly-bird .wing-near{transform-box:fill-box;transform-origin:14% 86%;animation:caracaraNear var(--wf,2.8s) cubic-bezier(.37,0,.63,1) infinite}
+.fly-bird .bird-body{transform-origin:50% 58%;animation:caracaraBody var(--wf,2.8s) cubic-bezier(.37,0,.63,1) infinite}
+
 @keyframes caracaraNear{
   0%{transform:rotate(0deg) scaleY(1)}
-  14%{transform:rotate(26deg) scaleY(.58)}
-  28%{transform:rotate(-8deg) scaleY(1.06)}
-  42%{transform:rotate(24deg) scaleY(.62)}
-  56%{transform:rotate(-4deg) scaleY(1.02)}
-  /* Graceful glide */
-  78%{transform:rotate(4deg) scaleY(.94)}
+  18%{transform:rotate(20deg) scaleY(.68)}
+  36%{transform:rotate(-5deg) scaleY(1.04)}
+  54%{transform:rotate(18deg) scaleY(.70)}
+  72%{transform:rotate(-2deg) scaleY(1.01)}
+  86%{transform:rotate(3deg) scaleY(.96)}
   100%{transform:rotate(0deg) scaleY(1)}
 }
 @keyframes caracaraFar{
   0%{transform:rotate(0deg) scaleY(1)}
-  14%{transform:rotate(-20deg) scaleY(.70)}
-  28%{transform:rotate(8deg) scaleY(1.05)}
-  42%{transform:rotate(-18deg) scaleY(.72)}
-  56%{transform:rotate(4deg) scaleY(1.02)}
-  /* Graceful glide */
-  78%{transform:rotate(-4deg) scaleY(.95)}
+  18%{transform:rotate(-16deg) scaleY(.76)}
+  36%{transform:rotate(5deg) scaleY(1.03)}
+  54%{transform:rotate(-14deg) scaleY(.78)}
+  72%{transform:rotate(2deg) scaleY(1.01)}
+  86%{transform:rotate(-3deg) scaleY(.96)}
   100%{transform:rotate(0deg) scaleY(1)}
 }
 @keyframes caracaraBody{
   0%{transform:translateY(0px) rotate(0deg)}
-  14%{transform:translateY(-6px) rotate(-3deg)}
-  28%{transform:translateY(2px) rotate(2deg)}
-  42%{transform:translateY(-5px) rotate(-2.5deg)}
-  56%{transform:translateY(1px) rotate(1deg)}
-  78%{transform:translateY(-4px) rotate(-1deg)}
+  18%{transform:translateY(-4px) rotate(-1.5deg)}
+  36%{transform:translateY(1.5px) rotate(1deg)}
+  54%{transform:translateY(-3.5px) rotate(-1.2deg)}
+  72%{transform:translateY(1px) rotate(.6deg)}
+  86%{transform:translateY(-2px) rotate(-.4deg)}
   100%{transform:translateY(0px) rotate(0deg)}
 }
+
+/* Smooth curved flight paths (staying inside #bird-sky so it NEVER touches the waves) */
 @keyframes flyR{
-  0%{transform:translate3d(-135px,var(--by,22vh),0) scale(var(--bs,1));opacity:0}
+  0%{transform:translate3d(-135px,var(--y0,22vh),0) scale(var(--bs,1));opacity:0}
   7%{opacity:var(--bo,.48)}
-  28%{transform:translate3d(26vw,calc(var(--by,22vh) - 20px),0) scale(var(--bs,1));opacity:var(--bo,.48)}
-  62%{transform:translate3d(66vw,calc(var(--by,22vh) + 14px),0) scale(var(--bs,1));opacity:var(--bo,.48)}
+  25%{transform:translate3d(22vw,var(--y1,18vh),0) scale(var(--bs,1));opacity:var(--bo,.48)}
+  52%{transform:translate3d(52vw,var(--y2,26vh),0) scale(var(--bs,1));opacity:var(--bo,.48)}
+  78%{transform:translate3d(78vw,var(--y3,20vh),0) scale(var(--bs,1));opacity:var(--bo,.48)}
   93%{opacity:var(--bo,.48)}
-  100%{transform:translate3d(calc(100vw + 135px),calc(var(--by,22vh) - 6px),0) scale(var(--bs,1));opacity:0}
+  100%{transform:translate3d(calc(100vw + 135px),var(--y4,22vh),0) scale(var(--bs,1));opacity:0}
 }
 @keyframes flyL{
-  0%{transform:translate3d(calc(100vw + 135px),var(--by,22vh),0) scaleX(-1) scale(var(--bs,1));opacity:0}
+  0%{transform:translate3d(calc(100vw + 135px),var(--y0,22vh),0) scale(var(--bs,1));opacity:0}
   7%{opacity:var(--bo,.48)}
-  28%{transform:translate3d(74vw,calc(var(--by,22vh) - 20px),0) scaleX(-1) scale(var(--bs,1));opacity:var(--bo,.48)}
-  62%{transform:translate3d(34vw,calc(var(--by,22vh) + 14px),0) scaleX(-1) scale(var(--bs,1));opacity:var(--bo,.48)}
+  25%{transform:translate3d(78vw,var(--y1,18vh),0) scale(var(--bs,1));opacity:var(--bo,.48)}
+  52%{transform:translate3d(48vw,var(--y2,26vh),0) scale(var(--bs,1));opacity:var(--bo,.48)}
+  78%{transform:translate3d(22vw,var(--y3,20vh),0) scale(var(--bs,1));opacity:var(--bo,.48)}
   93%{opacity:var(--bo,.48)}
-  100%{transform:translate3d(-135px,calc(var(--by,22vh) - 6px),0) scaleX(-1) scale(var(--bs,1));opacity:0}
+  100%{transform:translate3d(-135px,var(--y4,22vh),0) scale(var(--bs,1));opacity:0}
 }
-.fly-bird.go-r{animation:flyR var(--bd,13s) cubic-bezier(.35,.05,.65,.95) forwards}
-.fly-bird.go-l{animation:flyL var(--bd,13s) cubic-bezier(.35,.05,.65,.95) forwards}
+.fly-bird.go-r{animation:flyR var(--bd,13s) linear forwards}
+.fly-bird.go-l{animation:flyL var(--bd,13s) linear forwards}
 @media (prefers-reduced-motion:reduce){#bird-sky,#wave-bg{display:none!important}}
 
 </style>
@@ -430,19 +427,27 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 </head>
 <body>
 <div id="bird-sky" aria-hidden="true"></div>
-<div id="wave-bg" aria-hidden="true"><div class="wv-layer wv-1"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
- <path fill="currentColor" d="M0,96 C90,54 160,118 270,84 C360,56 420,24 500,32 C560,38 585,68 545,80 C515,89 495,62 515,52 C480,44 430,72 470,104 C540,126 640,116 720,96 C810,54 880,118 990,84 C1080,56 1140,24 1220,32 C1280,38 1305,68 1265,80 C1235,89 1215,62 1235,52 C1200,44 1150,72 1190,104 C1260,126 1360,116 1440,96 L1440,150 L0,150 Z"/>
- <path fill="none" stroke="#dbeafe" stroke-width="2.5" stroke-opacity=".5" d="M465,33 C515,20 572,44 560,72 M1185,33 C1235,20 1292,44 1280,72"/>
-</svg></div><div class="wv-layer wv-2"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
- <path fill="currentColor" d="M0,108 C120,66 200,26 290,38 C355,46 378,76 340,88 C312,96 296,68 318,58 C275,52 228,82 280,116 C390,136 560,128 720,108 C840,66 920,26 1010,38 C1075,46 1098,76 1060,88 C1032,96 1016,68 1038,58 C995,52 948,82 1000,116 C1110,136 1280,128 1440,108 L1440,150 L0,150 Z"/>
- <path fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" stroke-opacity=".62" d="M235,44 C285,26 355,46 364,74 M280,35 Q292,28 304,36 M320,38 Q336,30 348,42 M955,44 C1005,26 1075,46 1084,74 M1000,35 Q1012,28 1024,36 M1040,38 Q1056,30 1068,42"/>
-</svg></div><div class="wv-layer wv-3"><svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
- <path fill="currentColor" d="M0,118 C110,92 210,128 340,112 C460,96 540,56 610,66 C660,74 672,98 642,106 C622,112 610,92 624,84 C590,82 560,106 600,126 C650,134 690,126 720,118 C830,92 930,128 1060,112 C1180,96 1260,56 1330,66 C1380,74 1392,98 1362,106 C1342,112 1330,92 1344,84 C1310,82 1280,106 1320,126 C1370,134 1410,126 1440,118 L1440,150 L0,150 Z"/>
- <path fill="none" stroke="#f0f9ff" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".68" d="M565,70 C610,56 658,72 666,94 M1285,70 C1330,56 1378,72 1386,94"/>
- <g fill="#e0f2fe" fill-opacity=".6">
-  <circle cx="660" cy="66" r="2.2"/><circle cx="672" cy="76" r="1.6"/><circle cx="648" cy="58" r="1.8"/><circle cx="680" cy="88" r="1.4"/>
-  <circle cx="1380" cy="66" r="2.2"/><circle cx="1392" cy="76" r="1.6"/><circle cx="1368" cy="58" r="1.8"/><circle cx="1400" cy="88" r="1.4"/>
-  <circle cx="355" cy="52" r="2"/><circle cx="370" cy="64" r="1.5"/><circle cx="1075" cy="52" r="2"/><circle cx="1090" cy="64" r="1.5"/>
+<div id="wave-bg" aria-hidden="true"><div class="wv-layer wv-1"><svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+ <path fill="currentColor" d="M0,108 C70,68 125,52 175,78 C215,98 250,42 330,30 C410,18 465,58 430,86 C400,108 365,86 382,68 C396,54 412,60 404,74 C368,66 320,86 348,118 C430,136 580,126 720,108 C790,68 845,52 895,78 C935,98 970,42 1050,30 C1130,18 1185,58 1150,86 C1120,108 1085,86 1102,68 C1116,54 1132,60 1124,74 C1088,66 1040,86 1068,118 C1150,136 1300,126 1440,108 L1440,165 L0,165 Z"/>
+ <path fill="none" stroke="#dbeafe" stroke-width="2" stroke-opacity=".45" d="M290,42 C345,22 415,34 440,66 M305,54 C350,38 400,48 422,74 M1010,42 C1065,22 1135,34 1160,66 M1025,54 C1070,38 1120,48 1142,74"/>
+</svg></div><div class="wv-layer wv-2"><svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+ <path fill="currentColor" d="M0,118 C85,82 150,36 225,28 C295,20 348,64 316,92 C288,114 252,92 268,74 C280,60 296,64 288,78 C252,70 202,94 232,126 C315,146 420,122 495,98 C565,76 640,134 720,118 C805,82 870,36 945,28 C1015,20 1068,64 1036,92 C1008,114 972,92 988,74 C1000,60 1016,64 1008,78 C972,70 922,94 952,126 C1035,146 1140,122 1215,98 C1285,76 1360,134 1440,118 L1440,165 L0,165 Z"/>
+ <!-- Inner woodblock flow lines -->
+ <path fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-opacity=".42" d="M90,98 C145,58 210,36 270,40 M120,114 C168,76 224,52 276,54 M810,98 C865,58 930,36 990,40 M840,114 C888,76 944,52 996,54"/>
+ <!-- Hokusai-style curling foam crest claws -->
+ <path fill="#e0f2fe" fill-opacity=".8" d="M180,38 C215,18 275,14 315,34 C332,42 342,56 336,70 C330,60 320,52 310,50 C318,62 320,76 312,86 C308,74 302,64 292,58 C298,70 296,82 288,90 C286,76 278,66 268,62 C272,48 258,36 240,36 C218,36 200,44 180,38 Z"/>
+ <path fill="#e0f2fe" fill-opacity=".8" d="M900,38 C935,18 995,14 1035,34 C1052,42 1062,56 1056,70 C1050,60 1040,52 1030,50 C1038,62 1040,76 1032,86 C1028,74 1022,64 1012,58 C1018,70 1016,82 1008,90 C1006,76 998,66 988,62 C992,48 978,36 960,36 C938,36 920,44 900,38 Z"/>
+</svg></div><div class="wv-layer wv-3"><svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+ <path fill="currentColor" d="M0,128 C95,104 175,134 285,120 C395,106 465,54 545,48 C610,44 652,82 624,106 C600,126 570,104 584,88 C594,76 608,82 602,94 C570,86 525,108 552,134 C615,146 668,140 720,128 C815,104 895,134 1005,120 C1115,106 1185,54 1265,48 C1330,44 1372,82 1344,106 C1320,126 1290,104 1304,88 C1314,76 1328,82 1322,94 C1290,86 1245,108 1272,134 C1335,146 1388,140 1440,128 L1440,165 L0,165 Z"/>
+ <!-- White foam crest + spray claws -->
+ <path fill="#f0f9ff" fill-opacity=".86" d="M500,56 C538,36 592,34 628,54 C644,64 652,78 646,92 C640,80 630,72 618,70 C626,82 626,94 618,104 C614,92 606,82 596,76 C598,64 584,54 566,54 C544,54 522,62 500,56 Z"/>
+ <path fill="#f0f9ff" fill-opacity=".86" d="M1220,56 C1258,36 1312,34 1348,54 C1364,64 1372,78 1366,92 C1360,80 1350,72 1338,70 C1346,82 1346,94 1338,104 C1334,92 1326,82 1316,76 C1318,64 1304,54 1286,54 C1264,54 1242,62 1220,56 Z"/>
+ <!-- Sea spray droplets -->
+ <g fill="#e0f2fe" fill-opacity=".72">
+  <circle cx="332" cy="36" r="2.2"/><circle cx="348" cy="48" r="1.7"/><circle cx="322" cy="24" r="1.8"/><circle cx="356" cy="60" r="1.4"/>
+  <circle cx="642" cy="54" r="2.2"/><circle cx="658" cy="66" r="1.6"/><circle cx="634" cy="42" r="1.8"/><circle cx="664" cy="78" r="1.4"/>
+  <circle cx="1052" cy="36" r="2.2"/><circle cx="1068" cy="48" r="1.7"/><circle cx="1042" cy="24" r="1.8"/><circle cx="1076" cy="60" r="1.4"/>
+  <circle cx="1362" cy="54" r="2.2"/><circle cx="1378" cy="66" r="1.6"/><circle cx="1354" cy="42" r="1.8"/><circle cx="1384" cy="78" r="1.4"/>
  </g>
 </svg></div></div>
 
@@ -897,8 +902,8 @@ boot();
 (function initBird(){
  const sky=document.getElementById("bird-sky");
  if(!sky||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
- // Blue Caracara plancus matching the real flight pose in image_72cdc0.jpg
- const BIRD_SVG=`<svg class="bird-body" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+ // Blue Caracara plancus matching real flight pose (beak faces LEFT naturally)
+ const BIRD_SVG=`<div class="bird-flip"><svg class="bird-body" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
   <!-- Far wing (extended forward-left with curled tip) -->
   <g class="wing-far">
    <path fill="#1e4976" d="M84 78 C64 76 48 80 34 79 C24 78 18 72 13 65 C18 68 25 71 33 72 C48 73 66 72 86 73 Z"/>
@@ -918,19 +923,28 @@ boot();
    <path fill="#3f73a0" d="M108 72 C116 58 124 44 134 32 C131 44 124 58 114 74 Z"/>
    <path fill="#6ea2cb" opacity=".65" d="M128 24 L134 10 L132 23 Z M136 27 L143 6 L138 26 Z M140 31 L153 11 L141 32 Z"/>
   </g>
- </svg>`;
+ </svg></div>`;
  function spawn(){
   if(document.hidden){setTimeout(spawn,7000);return}
   const el=document.createElement("div");
-  // The photo pose faces left naturally, so go-l uses natural pose and go-r flips horizontally
-  const goRight=Math.random()>.45;
-  const dur=11+Math.random()*5;
-  const flap=(2.0+Math.random()*0.7).toFixed(2);
-  const topVh=9+Math.random()*40;
-  const scale=(0.78+Math.random()*0.42).toFixed(2);
+  // Beak always leads: go-r flips horizontally via .bird-flip, go-l uses natural left-facing SVG
+  const goRight=Math.random()>.5;
+  const dur=12+Math.random()*5;
+  const flap=(2.4+Math.random()*0.8).toFixed(2);
+  // Random altitude inside #bird-sky (can go low near the top of #bird-sky's bottom boundary, never touching waves)
+  const skyH=sky.clientHeight||Math.max(220,window.innerHeight-230);
+  const birdH=84;
+  const maxY=Math.max(24,skyH-birdH-18);
+  const minY=10;
+  const randY=()=>Math.round(minY+Math.random()*(maxY-minY));
+  const scale=(0.74+Math.random()*0.38).toFixed(2);
   const op=(0.36+Math.random()*0.18).toFixed(2);
   el.className="fly-bird "+(goRight?"go-r":"go-l");
-  el.style.setProperty("--by",topVh.toFixed(1)+"vh");
+  el.style.setProperty("--y0",randY()+"px");
+  el.style.setProperty("--y1",randY()+"px");
+  el.style.setProperty("--y2",randY()+"px");
+  el.style.setProperty("--y3",randY()+"px");
+  el.style.setProperty("--y4",randY()+"px");
   el.style.setProperty("--bd",dur.toFixed(1)+"s");
   el.style.setProperty("--wf",flap+"s");
   el.style.setProperty("--bs",scale);
@@ -940,7 +954,7 @@ boot();
   setTimeout(()=>{el.remove()},(dur+0.8)*1000);
   setTimeout(spawn,(9+Math.random()*11)*1000);
  }
- setTimeout(spawn,1400);
+ setTimeout(spawn,1200);
 })();
 
 </script>
