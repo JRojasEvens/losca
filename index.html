@@ -694,9 +694,9 @@ const addDays=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);retu
 const sortedM=()=>[...matches].sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.time||"").localeCompare(b.time||""));
 const upcomingM=()=>{const l=sortedM(),t=today(),fut=l.filter(x=>!x.played&&x.date>=t);return fut.length?fut:l.filter(x=>!x.played)};
 const nextM=()=>{const u=upcomingM();if(u.length)return u[0];const p=sortedM().filter(x=>x.played);return p[p.length-1]||sortedM()[sortedM().length-1]};
-const weekM=()=>{const t=today(),e=addDays(t,6),l=sortedM().filter(x=>!x.played&&x.date>=t&&x.date<=e);if(l.length)return l;const n=nextM();return n?[n]:[]};
+const weekM=()=>{const s=sortedM(),pv=s.filter(x=>x.played&&!x.hist&&voters(x).some(id=>!voted(x,id))),pd=s.filter(x=>!x.played),l=[...pv,...pd];if(l.length)return l;const n=nextM();return n?[n]:[]};
 const nearM=()=>{const n=nowCL(),k=n.d+" "+n.t;return weekM().find(x=>(x.date+" "+(x.time||"23:59"))>=k)};
-const lbl=m=>{if(m.played)return"ÚLTIMO PARTIDO";const nr=nearM();if(nr&&nr.id===m.id)return"PRÓXIMO PARTIDO";const k=nowCL();if(m.date<k.d)return"PARTIDO PENDIENTE";if((m.date+" "+(m.time||"23:59"))<k.d+" "+k.t)return"PARTIDO DE HOY";return"SIGUIENTE PARTIDO"};
+const lbl=m=>{if(m.played)return(!m.hist&&voters(m).some(id=>!voted(m,id)))?"VOTACIÓN PENDIENTE":"ÚLTIMO PARTIDO";const nr=nearM();if(nr&&nr.id===m.id)return"PRÓXIMO PARTIDO";const k=nowCL();if(m.date<k.d)return"PARTIDO PENDIENTE";if((m.date+" "+(m.time||"23:59"))<k.d+" "+k.t)return"PARTIDO DE HOY";return"SIGUIENTE PARTIDO"};
 const hm=()=>{const id=openH===undefined?(weekM()[0]||{}).id:openH;return matches.find(x=>x.id===id)};
 const actM=()=>matches.find(x=>x.id===cur)||(tab==="home"?hm():tab==="team"?nextM():null);
 const rec=()=>{const W=matches.filter(x=>x.played),w=W.filter(x=>x.gf>x.ga).length,d=W.filter(x=>x.gf===x.ga).length;return `<div class="hs"><div><b>${W.length}</b> jugados</div><div><b>${w}</b> G · <b>${d}</b> E · <b>${W.length-w-d}</b> P</div></div>`};
