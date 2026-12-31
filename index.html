@@ -449,7 +449,6 @@ nav button.on svg{transform:translateY(-1px) scale(1.1)}
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="bird-sky" aria-hidden="true"></div>
 <div id="wave-bg" aria-hidden="true"><div class="wv-layer wv-1"><svg viewBox="0 0 1440 165" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
  <path fill="currentColor" d="M0,104 C62,72 118,54 172,72 C226,90 278,34 358,24 C432,15 488,52 454,84 C424,112 384,88 402,68 C416,52 434,58 424,74 C386,66 336,88 366,120 C456,138 600,124 720,104 C782,72 838,54 892,72 C946,90 998,34 1078,24 C1152,15 1208,52 1174,84 C1144,112 1104,88 1122,68 C1136,52 1154,58 1144,74 C1106,66 1056,88 1086,120 C1176,138 1320,124 1440,104 L1440,165 L0,165 Z"/>
  <path fill="none" stroke="#dbeafe" stroke-width="2" stroke-opacity=".5" d="M268,48 C332,20 416,24 452,58 M290,62 C346,38 406,42 436,72 M988,48 C1052,20 1136,24 1172,58 M1010,62 C1066,38 1126,42 1156,72"/>
@@ -543,7 +542,7 @@ const capLine=()=>{const c=caps();return c.length?`<div class="mut" style="margi
 const nwOf=(f,i)=>{let d=100;f.forEach((q,j)=>{if(j!==i&&Math.abs(q[1]-f[i][1])<9)d=Math.min(d,Math.abs(q[0]-f[i][0]))});return d>=100?"90cqw":(d-3)+"cqw"};
 const drafts={},DF=["pnm","pnu","pps","gnm","gnu","gps","md","mtm","mr","mvn"];
 const saveD=e=>{const t=e.target;if(t&&DF.includes(t.id))drafts[t.id]=t.value};
-const clampNote=v=>{const n=parseFloat(String(v).replace(",","."));if(Number.isNaN(n))return undefined;return Math.min(10,Math.max(0,Math.round(n*2)/2))};
+const clampNote=v=>{const n=parseFloat(String(v).replace(",","."));if(Number.isNaN(n))return undefined;return Math.min(10,Math.max(0,Math.round(n*10)/10))};
 document.addEventListener("input",e=>{saveD(e);const t=e.target;if(t&&t.dataset&&t.dataset.ninput){noteDraft[t.dataset.m+"_"+t.dataset.v]=t.value}});
 document.addEventListener("change",e=>{saveD(e);const t=e.target;if(t&&t.dataset&&t.dataset.ninput){const cl=clampNote(t.value);noteDraft[t.dataset.m+"_"+t.dataset.v]=cl===undefined?"":String(cl);t.value=noteDraft[t.dataset.m+"_"+t.dataset.v]}});
 async function saveNotesForMatch(mm){
@@ -746,7 +745,7 @@ function vMatch(m){
  <div class="row" style="margin-top:8px"><button class="g" data-a="toTeam">Alineación</button><button class="${m.played?"p":""}" data-a="played">${m.played?"✓ Jugado":"Marcar jugado"}</button></div><div class="row" style="margin-top:8px"><button class="g ${m.hist?"p":""}" data-a="hist">${m.hist?"✓ Partido anterior a la app (notas del admin)":"Marcar como partido anterior a la app"}</button></div></div>`:""}
  ${m.played?(()=>{const nKey="nt_"+m.id,alreadyVoted=!m.hist&&P(uid)&&voted(m,uid),isOpen=!alreadyVoted&&(notesOpen[m.id]!==false),canRate=!m.hist&&P(uid)&&voters(m).includes(uid)&&!alreadyVoted,editMode=m.hist?isAdmin():canRate,myRate=(rates.find(r=>r.id===m.id+"_"+uid)||{}).r||{},getVal=id=>{const dk=m.id+"_"+id;if(noteDraft[dk]!==undefined)return noteDraft[dk];return m.hist?(m.ratings||{})[id]:myRate[id]};
  const nRow=id=>{const p=P(id),val=getVal(id);
- return `<div class="nrow"><div class="row" style="gap:8px;min-width:0">${av(p,30)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(sname(id))}</b>${p&&p.guest?' <span class="tag" style="background:#667068">INV</span>':""}</span></div>${!m.hist&&id===uid?'<span class="mut" style="font-size:12px">Tú</span>':editMode?`<div class="nctl"><button class="sm" data-a="nstp" data-m="${m.id}" data-v="${id}" data-d="-0.5">−</button><input class="nin" data-ninput="1" data-m="${m.id}" data-v="${id}" type="number" min="0" max="10" step="0.5" inputmode="decimal" placeholder="0-10" value="${val===undefined?"":esc(val)}"><button class="sm" data-a="nstp" data-m="${m.id}" data-v="${id}" data-d="0.5">+</button></div>`:`<b>${val===undefined?"—":esc(val)}</b>`}</div>`};
+ return `<div class="nrow"><div class="row" style="gap:8px;min-width:0">${av(p,30)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(sname(id))}</b>${p&&p.guest?' <span class="tag" style="background:#667068">INV</span>':""}</span></div>${!m.hist&&id===uid?'<span class="mut" style="font-size:12px">Tú</span>':editMode?`<div class="nctl"><button class="sm" data-a="nstp" data-m="${m.id}" data-v="${id}" data-d="-0.5">−</button><input class="nin" data-ninput="1" data-m="${m.id}" data-v="${id}" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="0-10" value="${val===undefined?"":esc(val)}"><button class="sm" data-a="nstp" data-m="${m.id}" data-v="${id}" data-d="0.5">+</button></div>`:`<b>${val===undefined?"—":esc(val)}</b>`}</div>`};
  if(alreadyVoted)return "";return `<h2>Notas del partido</h2><div class="card"><div class="nhead" data-a="ntog" data-v="${m.id}"><div><b>Calificaciones</b><div class="mut" style="font-size:12px">${m.hist?"Partido anterior a la app: las notas las ingresa el admin.":`Votaron ${voters(m).filter(id=>voted(m,id)).length} de ${voters(m).length} integrantes${rated(m)?" · completas":" · los promedios se muestran cuando todos voten"}`}</div></div><span class="mut">${isOpen?"▲":"▼"}</span></div>${isOpen?acc(nKey,`<div class="nbox">${ro.length?ro.map(nRow).join(""):`<p class="mut" style="margin:0">No hay jugadores en este partido.</p>`}${editMode?`<div class="nfoot"><button class="p g" data-a="nsavefold" data-v="${m.id}" style="text-align:center">Guardar</button></div>`:""}</div>`):""}</div>`;})():""}
  <h2>Estadísticas del partido</h2>
  ${m.hist?`<p class="mut">Partido anterior a la app: las notas las ingresa el admin.</p>`:""}
@@ -849,7 +848,7 @@ document.addEventListener("click",async e=>{
  else if(a==="att"&&m){if(!P(uid)){alert("Primero crea tu perfil en Club");tab="squad";render();return}const k=m.id+"_"+uid,c2=att.find(x=>x.id===k),removing=c2&&c2.status===v;if(removing)await rm("att",k);else{await save("att",k,{matchId:m.id,playerId:uid,status:v});if(v==="no"){let ch=false;const sl=(m.slots||[]).map(id=>id===uid?(ch=true,""):id),bn=(m.bench||[]).map(id=>id===uid?(ch=true,""):id);if(ch){m.slots=sl;m.bench=bn;if(swapSel&&swapSel.m===m.id)swapSel=null;await saveM(m)}}else if(v==="yes"){const inLine=(m.slots||[]).includes(uid)||(m.bench||[]).includes(uid);if(!inLine){const bn=[...(m.bench||[])];while(bn.length<10)bn.push("");const emptyIdx=bn.findIndex(id=>!id);if(emptyIdx!==-1&&emptyIdx<10){bn[emptyIdx]=uid;m.bench=bn;await saveM(m)}}}}if(tab==="home"&&!cur){const hk="h"+m.id;accShown.delete(hk);openH="";const el=document.querySelector('.acc[data-k="'+hk+'"]');if(el&&el.classList.contains("open")){el.classList.remove("open");await new Promise(r=>setTimeout(r,540))}render()}}
  else if(a==="vote"&&m){const k=m.id+"_"+uid,mine=votes.find(x=>x.id===k);if(mine&&mine.playerId===v)await rm("votes",k);else await save("votes",k,{matchId:m.id,voterId:uid,playerId:v})}
  else if(a==="ntog"){const mid=v,nk="nt_"+mid,curOpen=notesOpen[mid]!==false;if(curOpen)closeAcc(nk,()=>{notesOpen[mid]=false;render()});else{notesOpen[mid]=true;render()}}
- else if(a==="nstp"){const mid=t.dataset.m||(m&&m.id),pid=v,mm=matches.find(x=>x.id===mid)||m;if(!mm)return;const dk=mm.id+"_"+pid,c0=mm.hist?(mm.ratings||{}):((rates.find(r=>r.id===mm.id+"_"+uid)||{}).r||{}),raw=noteDraft[dk]!==undefined?noteDraft[dk]:c0[pid],base=raw===""||raw===undefined?6:clampNote(raw),nxt=Math.min(10,Math.max(0,Math.round(((base===undefined?6:base)+parseFloat(t.dataset.d))*2)/2));noteDraft[dk]=String(nxt);render()}
+ else if(a==="nstp"){const mid=t.dataset.m||(m&&m.id),pid=v,mm=matches.find(x=>x.id===mid)||m;if(!mm)return;const dk=mm.id+"_"+pid,c0=mm.hist?(mm.ratings||{}):((rates.find(r=>r.id===mm.id+"_"+uid)||{}).r||{}),raw=noteDraft[dk]!==undefined?noteDraft[dk]:c0[pid],base=raw===""||raw===undefined?6:clampNote(raw),nxt=Math.min(10,Math.max(0,Math.round(((base===undefined?6:base)+parseFloat(t.dataset.d))*10)/10));noteDraft[dk]=String(nxt);render()}
  else if(a==="nsave"){const mid=v,mm=matches.find(x=>x.id===mid)||m;await saveNotesForMatch(mm);render()}
  else if(a==="nsavefold"){const mid=v,mm=matches.find(x=>x.id===mid)||m;await saveNotesForMatch(mm);const done=mm&&(mm.hist||voted(mm,uid));if(done){const nk="nt_"+mid;closeAcc(nk,()=>{notesOpen[mid]=false;render()})}else{render()}}
 });
@@ -883,7 +882,16 @@ async function pull(force){
   const ae=document.activeElement,typing=ae&&/INPUT|SELECT/.test(ae.tagName)&&$("#app").contains(ae);
   if(!force&&ready&&(h===hash||typing))return;
   hash=h;const b=c=>rows.filter(r=>r.col===c).map(r=>({id:r.id,...r.data}));
-  players=b("players");plLoaded=true;matches=b("matches");votes=b("votes");att=b("att");rates=b("rates");
+  const prevM=ready?matches:[],nextM=b("matches");
+  if(ready&&prevM.length){
+   const prevById={};prevM.forEach(x=>{prevById[x.id]=x});
+   nextM.forEach(nm=>{
+    const pm=prevById[nm.id];
+    if(!pm&&!nm.played){notify("Nuevo partido vs "+(nm.rival||"Rival"),"Confirma tu asistencia en Inicio")}
+    else if(pm&&!pm.played&&nm.played&&!nm.hist){notify("Partido finalizado vs "+(nm.rival||"Rival"),"Ya puedes votar las notas del partido")}
+   });
+  }
+  players=b("players");plLoaded=true;matches=nextM;votes=b("votes");att=b("att");rates=b("rates");
   ready=true;clearTimeout(tm);render();
  }catch(e){console.error(e);if(!sess){ready=false;plLoaded=false;render()}}
 }
@@ -938,84 +946,6 @@ async function boot(){
  if(sess&&au.mode!=="np"){askNotif();startApp();}
 }
 boot();
-
-(function initBird(){
- const sky=document.getElementById("bird-sky");
- if(!sky||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
- // Blue Caracara plancus matching real flight pose (beak faces LEFT naturally)
- const BIRD_SVG=`<div class="bird-flip"><svg class="bird-body" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
-  <!-- Upper wing (matching splayed primaries + pale tips from photo) -->
-  <g class="wing-upper">
-   <path fill="#1b1411" d="M112 72 C108 56 106 42 108 26 L104 12 L113 24 L112 8 L120 22 L122 5 L127 21 L133 7 L134 25 L143 13 L140 31 L151 22 L144 41 C146 56 142 70 132 82 Z"/>
-   <!-- White/cream barred patch at base of primaries -->
-   <path fill="#e7e1d5" d="M110 29 C116 26 126 26 135 30 L132 39 C124 35 116 35 109 37 Z"/>
-   <path fill="#6d4c33" opacity=".7" d="M108 26 L104 12 L111 23 Z M114 23 L112 8 L118 22 Z M121 22 L122 5 L126 21 Z M128 22 L133 7 L132 23 Z M135 26 L143 13 L138 28 Z"/>
-   <!-- Soft warm brown trailing feather sheen -->
-   <path fill="#4c3525" opacity=".75" d="M134 38 C142 46 144 60 137 74 C134 62 132 50 134 38 Z"/>
-  </g>
-  <!-- Fanned barred tail -->
-  <g class="bird-tail">
-   <path fill="#d8d1c2" d="M138 78 L168 62 C178 68 184 78 184 90 L144 96 Z"/>
-   <!-- Dark terminal tail band -->
-   <path fill="#2d2018" d="M166 61 C178 68 184 79 184 91 L176 92 C176 81 171 72 162 66 Z"/>
-   <!-- Subtle tail bars -->
-   <path fill="none" stroke="#5b4636" stroke-width="1.2" opacity=".55" d="M148 75 L154 94 M156 70 L163 93 M164 66 L171 92"/>
-  </g>
-  <!-- Lower wing (extended forward-downward with splayed curved tips) -->
-  <g class="wing-lower">
-   <path fill="#18120f" d="M104 88 C94 102 82 114 68 124 L56 131 L67 129 L53 141 L69 135 L60 151 L75 139 L71 155 L82 141 L84 156 L91 139 L106 124 C114 112 118 100 116 90 Z"/>
-   <!-- Pale underside patch on lower primaries -->
-   <path fill="#e7e1d5" d="M74 123 C82 120 90 122 96 129 L88 140 C81 135 74 134 67 135 Z"/>
-   <path fill="#6d4c33" opacity=".7" d="M68 124 L56 131 L65 129 Z M72 132 L53 141 L68 136 Z M76 137 L60 151 L74 140 Z M80 140 L71 155 L81 142 Z"/>
-  </g>
-  <!-- Dark torso & wings base -->
-  <path fill="#1a1310" d="M98 76 C108 72 124 72 138 78 C144 82 144 92 136 96 C122 100 106 96 96 88 C92 84 93 79 98 76 Z"/>
-  <!-- Tucked yellow-orange legs/talons -->
-  <path fill="none" stroke="#d99326" stroke-width="3" stroke-linecap="round" d="M138 89 L160 88 M142 93 L164 90"/>
-  <!-- Cream/white neck & breast with dark barring -->
-  <path fill="#efeae0" d="M84 82 C91 75 100 73 108 76 C105 84 98 92 88 92 C83 92 81 87 84 82 Z"/>
-  <path fill="none" stroke="#2c221d" stroke-width="1" opacity=".55" d="M92 77 L99 88 M96 75 L103 86 M101 75 L106 83"/>
-  <!-- Dark cap on crown -->
-  <path fill="#261b16" d="M81 81 C84 76 90 74 96 76 C92 78 86 80 82 83 Z"/>
-  <!-- Orange-red cere / face skin -->
-  <path fill="#e05a2b" d="M74 84 C77 80 81 79 84 81 C85 84 83 87 79 88 C75 88 73 86 74 84 Z"/>
-  <!-- Hooked blue-grey beak -->
-  <path fill="#7c8f99" d="M74 84 C70 84 67 86 66 89 C69 89.5 72 88.5 75 87 Z"/>
-  <circle cx="80" cy="82.5" r="1.3" fill="#1b1411"/>
- </svg></div>`;
- function spawn(){
-  if(document.hidden){setTimeout(spawn,7000);return}
-  const el=document.createElement("div");
-  // Beak always leads: go-r flips horizontally via .bird-flip, go-l uses natural left-facing SVG
-  const goRight=Math.random()>.5;
-  const dur=12+Math.random()*5;
-  const flap=(2.4+Math.random()*0.8).toFixed(2);
-  // Straighter flight path at a random altitude inside #bird-sky (never touching the waves)
-  const skyH=sky.clientHeight||Math.max(240,window.innerHeight-200);
-  const birdH=84;
-  const maxY=Math.max(24,skyH-birdH-14);
-  const minY=12;
-  const baseY=Math.round(minY+Math.random()*(maxY-minY));
-  const jitter=()=>Math.max(minY,Math.min(maxY,Math.round(baseY+(Math.random()*28-14))));
-  const scale=(0.74+Math.random()*0.38).toFixed(2);
-  const op=(0.36+Math.random()*0.18).toFixed(2);
-  el.className="fly-bird "+(goRight?"go-r":"go-l");
-  el.style.setProperty("--y0",baseY+"px");
-  el.style.setProperty("--y1",jitter()+"px");
-  el.style.setProperty("--y2",jitter()+"px");
-  el.style.setProperty("--y3",jitter()+"px");
-  el.style.setProperty("--y4",baseY+"px");
-  el.style.setProperty("--bd",dur.toFixed(1)+"s");
-  el.style.setProperty("--wf",flap+"s");
-  el.style.setProperty("--bs",scale);
-  el.style.setProperty("--bo",op);
-  el.innerHTML=BIRD_SVG;
-  sky.appendChild(el);
-  setTimeout(()=>{el.remove()},(dur+0.8)*1000);
-  setTimeout(spawn,(9+Math.random()*11)*1000);
- }
- setTimeout(spawn,1200);
-})();
 
 </script>
 </body>
